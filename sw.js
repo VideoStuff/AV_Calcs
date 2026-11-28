@@ -1,6 +1,6 @@
 // Offline cache: always try the network first (so updates and new icons show up straight away),
 // fall back to the cache when offline or the connection is slow.
-const CACHE = 'avcalcs-3.7'; // keep in step with the version in index.html
+const CACHE = 'avcalcs-3.8'; // keep in step with the version in index.html
 const SHELL = ['./', 'index.html', 'manifest.webmanifest', 'favicon-32.png', 'favicon.ico', 'icon-180.png', 'icon-192.png', 'icon-512.png', 'icon-maskable-512.png'];
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(CACHE)
@@ -8,7 +8,9 @@ self.addEventListener('install', e => {
     .then(() => self.skipWaiting()));
 });
 self.addEventListener('activate', e => {
-  e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== CACHE).map(k => caches.delete(k)))).then(() => self.clients.claim()));
+  // Only remove our own older copies ('avcalcs-…'): other tools on the same web address (for example bohtools.com)
+  // keep their offline copies in the same browser storage, and they aren't ours to erase.
+  e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k.startsWith('avcalcs-') && k !== CACHE).map(k => caches.delete(k)))).then(() => self.clients.claim()));
 });
 self.addEventListener('fetch', e => {
   const req = e.request;
