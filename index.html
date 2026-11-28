@@ -113,6 +113,10 @@ dialog.sheet::backdrop{background:rgba(0,0,0,.45)}
 }
 .top-act{margin-left:auto;display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
 .top-act .btn{padding:6px 11px;font-size:.88rem}
+.bt-shows{display:flex;gap:6px;flex-wrap:wrap;align-items:center;justify-content:flex-end}
+.bt-shows[hidden]{display:none}
+.show-cur{font-size:.85rem;color:var(--muted);max-width:30vw;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;margin-right:2px}
+.btn.dirty::after{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--accent);margin-left:6px;vertical-align:middle}
 .top-in p{margin:0;font-size:.74rem;color:var(--muted);letter-spacing:.08em;text-transform:uppercase}
 .tabs{display:flex;gap:6px;overflow-x:auto;padding-block:8px 10px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
 .tabs::-webkit-scrollbar{display:none}
@@ -301,9 +305,10 @@ details.fold>summary:hover{border-color:var(--muted)}
   <div class="wrap">
     <div class="top-in">
       <img class="logo" src="icon-192.png?v=2.8" width="40" height="40" alt="" aria-hidden="true">
-      <div><h1>AV Show Calculators</h1><p id="app-ver">v3.8 · Nov 29, 2026</p></div>
+      <div><h1>AV Show Calculators</h1><p id="app-ver">v3.9 · Nov 29, 2026</p></div>
       <div class="top-act">
         <button class="btn" id="show-btn" type="button">Shows</button>
+        <span class="bt-shows" id="bt-shows" hidden><span class="show-cur" id="show-cur"></span><button class="btn" id="bt-new" type="button" title="Start a new show">New</button><button class="btn" id="bt-open" type="button" title="Open a show (Ctrl+O)">Open</button><button class="btn" id="bt-save" type="button" title="Save the show (Ctrl+S)">Save</button><button class="btn" id="bt-share" type="button" title="Share a link to this show">Share</button></span>
         <button class="btn icon-btn" id="theme-btn" type="button" aria-pressed="false"><span aria-hidden="true" id="theme-ico">☾</span> <span id="theme-lbl">Dark</span></button>
         <button class="btn danger" id="reset-all" type="button">Reset</button>
       </div>
@@ -828,16 +833,20 @@ const unit=(v,u)=>`${v}<small>${u}</small>`;
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const whole=x=>Math.abs(x-Math.round(x))<1e-6;
 const FT_M=0.3048;
+/* On bohtools.com, New / Open / Save come from the shared BOHtools buttons (set up at the end); elsewhere this stays null */
+let SHARED=null;
 const store={
   get(k,d){try{const s=localStorage.getItem('avcalc:'+k);return s?JSON.parse(s):d}catch(e){return d}},
-  set(k,v){try{localStorage.setItem('avcalc:'+k,JSON.stringify(v))}catch(e){}}
+  set(k,v){try{localStorage.setItem('avcalc:'+k,JSON.stringify(v))}catch(e){}if(SHARED&&!NOT_SHOW.includes(k))SHARED.changed()}
 };
+/* after a reload, tell the shared buttons what happened: 'resave' (a show was just opened or started) or 'detach' (a share link or Reset) */
+const showFlag=f=>{try{sessionStorage.setItem('avcalc:shows-flag',f)}catch(e){}};
 const clone=o=>JSON.parse(JSON.stringify(o));
 
 /* ---------------- shows, share links ---------------- */
 /* keys that are per-device preferences or bookkeeping, not part of a show */
 const NOT_SHOW=['theme','tab','shows','show'];
-const APP_VERSION='3.8';
+const APP_VERSION='3.9';
 function snapshot(){const o={};try{Object.keys(localStorage).forEach(k=>{if(!k.startsWith('avcalc:'))return;const n=k.slice(7);if(NOT_SHOW.includes(n))return;try{o[n]=JSON.parse(localStorage.getItem(k))}catch(e){}})}catch(e){}return o}
 function clearShowState(){try{Object.keys(localStorage).filter(k=>k.startsWith('avcalc:')&&!NOT_SHOW.includes(k.slice(7))).forEach(k=>localStorage.removeItem(k))}catch(e){}}
 function writeState(o){for(const k in o)if(!NOT_SHOW.includes(k))store.set(k,o[k])}
@@ -853,6 +862,7 @@ let incoming=null;
       clearShowState();writeState(d);
       const name=String(pkt.n||'Shared show').slice(0,80);
       const shows=store.get('shows',{});shows[name]={t:Date.now(),d};store.set('shows',shows);store.set('show',name);
+      showFlag('detach');
       incoming=`Opened show “${name}”`;
     }else{
       /* one tab: merge so the rest of this device's work is kept */
@@ -890,6 +900,7 @@ function twoTap(btn,action){
 }
 /* reset everything (inputs, power lists, tab, theme) back to defaults */
 twoTap($('reset-all'),()=>{
+  showFlag('detach');
   try{Object.keys(localStorage).filter(k=>k.startsWith('avcalc:')&&k!=='avcalc:shows').forEach(k=>localStorage.removeItem(k))}catch(e){}
   location.replace(location.pathname);
 });
@@ -1777,6 +1788,55 @@ window.addEventListener('hashchange',()=>{const x=location.hash.slice(1);if(VIEW
 const h=(location.hash||'').slice(1);
 show(VIEWS.includes(h)?h:store.get('tab','storage'));
 if(incoming)setTimeout(()=>toast(incoming),300);
+
+/* ---------------- shared BOHtools New / Open / Save ----------------
+   On bohtools.com these replace the Shows button: the same buttons and windows as every BOHtools tool, saving to the
+   person's BOHtools account when signed in (otherwise a shows folder on the computer, or a download). Shows from the
+   old in-browser list appear in the Open window to open or move. Opened from anywhere else, the Shows button stays. */
+const showFile=(name,data,t)=>JSON.stringify({app:'AV Show Calculators',type:'shows',version:APP_VERSION,shows:[{name,saved:t||Date.now(),data}]},null,1);
+const showName=()=>store.get('show','')||'Untitled show';
+function showPrint(){const o=snapshot();const t=JSON.stringify(Object.keys(o).sort().map(k=>[k,o[k]]));let h=2166136261;for(let i=0;i<t.length;i++){h^=t.charCodeAt(i);h=Math.imul(h,16777619)}return(h>>>0).toString(36)+t.length.toString(36)}
+function paintShowCur(){$('show-cur').textContent=showName();$('show-cur').title='Open show: '+showName()}
+(async()=>{
+  if(!/^https?:$/.test(location.protocol))return;
+  try{
+    const m=await import('/shared/bohtools-shows.js');
+    SHARED=await m.attachShows({
+      tool:'avcalcs',toolName:'AV Calcs',ext:'.avshow.json',
+      name:showName,
+      rename:n=>{store.set('show',n);paintShowCur()},
+      contents:()=>showFile(showName(),snapshot()),
+      load:(text,fname)=>{
+        const j=JSON.parse(text);const list=Array.isArray(j.shows)?j.shows:(j.data?[j]:null);
+        if(!list||j.app!=='AV Show Calculators'||!list[0]||typeof list[0].data!=='object')return false;
+        const x=list[0],data={};for(const k in x.data)if(!NOT_SHOW.includes(k))data[k]=x.data[k];
+        clearShowState();writeState(data);store.set('show',String(x.name||fname.replace(/\.avshow\.json$|\.json$/i,'')).trim().slice(0,80)||'Untitled show');
+        showFlag('resave');setTimeout(()=>location.reload(),400);return true;
+      },
+      blank:()=>{clearShowState();store.set('show','');showFlag('resave');setTimeout(()=>location.reload(),300)},
+      fingerprint:showPrint,
+      toast:msg=>toast(msg),
+      theme:()=>isDark()?'dark':'light',
+      status:st=>{const b=$('bt-save');b.classList.toggle('dirty',st.dirty);b.title=(st.dirty?'Save the show: it has changes that aren\'t saved':'Save the show: everything is saved')+(st.fileName?' (in '+st.place+')':'')+' (Ctrl+S)';paintShowCur()},
+      browserShows:{
+        list:()=>{const sh=store.get('shows',{});return Object.keys(sh).map(n=>({name:n,saved:sh[n].t,text:showFile(n,sh[n].d,sh[n].t)}))},
+        remove:n=>{const sh=store.get('shows',{});delete sh[n];store.set('shows',sh)},
+      },
+    });
+  }catch(e){SHARED=null;return}
+  let f=null;try{f=sessionStorage.getItem('avcalc:shows-flag');sessionStorage.removeItem('avcalc:shows-flag')}catch(e){}
+  if(f==='resave')SHARED.resaved();else if(f==='detach')SHARED.detached();
+  const save=()=>store.get('show','')?SHARED.save():SHARED.saveAs(); /* an untitled show asks for its name */
+  $('show-btn').hidden=true;$('bt-shows').hidden=false;paintShowCur();
+  $('bt-new').addEventListener('click',()=>SHARED.newShow());
+  $('bt-open').addEventListener('click',()=>SHARED.open());
+  $('bt-save').addEventListener('click',save);
+  $('bt-share').addEventListener('click',()=>{const n=showName();shareOut(n,`AV Show Calculators — show “${n}”. Open the link to load every tab's inputs.`,linkFor({k:'show',n,d:snapshot()}))});
+  document.addEventListener('keydown',e=>{
+    if(!(e.ctrlKey||e.metaKey)||e.altKey)return;const k=e.key.toLowerCase();
+    if(k==='s'){e.preventDefault();e.shiftKey?SHARED.saveAs():save()}else if(k==='o'&&!e.shiftKey){e.preventDefault();SHARED.open()}
+  });
+})();
 })();
 </script>
 
