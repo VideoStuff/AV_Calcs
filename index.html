@@ -53,6 +53,12 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
    Row 1: name and file buttons on the left, Export and the account/theme buttons on the right. Row 2: the calculators. */
 .top{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--bg);border-bottom:1px solid var(--bar-line);font-size:13px;line-height:1.3}
 .bar{display:flex;flex-wrap:wrap;align-items:center;gap:6px;padding:7px max(12px,env(safe-area-inset-right,0px)) 7px max(12px,env(safe-area-inset-left,0px))}
+/* BOHtools home button (on bohtools.com only): the BOHtools prism before the app's own logo and name, then a divider */
+.bt-home{display:inline-flex;align-items:center;justify-content:center;padding:3px;margin-left:-3px;border-radius:7px;flex:none}
+.bt-home img{width:22px;height:22px;display:block}
+.bt-home:hover{background:var(--hover)}
+.bt-home[hidden],.bt-sep[hidden]{display:none}
+.bt-sep{width:1px;height:18px;background:var(--line);flex:none;margin:0 4px 0 2px}
 .bt-brand{display:flex;align-items:center;gap:8px;margin:0 4px 0 0;font:700 13px var(--f-body);letter-spacing:.02em;white-space:nowrap;color:var(--ink)}
 .logo{flex:none;width:22px;height:22px;border-radius:5px;display:block}
 .bt-brand .appver{font-weight:500;font-size:11px;color:var(--muted)}
@@ -509,7 +515,8 @@ details.fold>summary:hover{border-color:var(--muted)}
 <div id="print-sheet" aria-hidden="true"></div>
 <header class="top bt-bar">
   <div class="bar">
-    <h1 class="bt-brand"><img class="logo" src="icon-192.png?v=2.8" width="22" height="22" alt="" aria-hidden="true">AV Calcs <span id="app-ver" class="appver" title="AV Show Calculators">v3.19</span></h1>
+    <a class="bt-home" id="bt-home" href="/" title="BOHtools home" hidden><img src="/bohtools-logo.png" width="22" height="22" alt="BOHtools home"></a><span class="bt-sep" id="bt-homesep" hidden></span>
+    <h1 class="bt-brand"><img class="logo" src="icon-192.png?v=2.8" width="22" height="22" alt="" aria-hidden="true">AV Calcs <span id="app-ver" class="appver" title="AV Show Calculators">v3.20</span></h1>
     <input id="show-cur" class="bt-name" type="text" maxlength="80" placeholder="Untitled show" aria-label="Show name" title="Show name: click to rename" hidden>
     <button class="btn bt-text" id="show-btn" type="button">Shows</button>
     <div class="bt-group" id="bt-shows" role="group" aria-label="Show file" hidden>
@@ -1066,7 +1073,7 @@ const clone=o=>JSON.parse(JSON.stringify(o));
 /* ---------------- shows, share links ---------------- */
 /* keys that are per-device preferences or bookkeeping, not part of a show */
 const NOT_SHOW=['theme','tab','shows','show'];
-const APP_VERSION='3.19';
+const APP_VERSION='3.20';
 function snapshot(){const o={};try{Object.keys(localStorage).forEach(k=>{if(!k.startsWith('avcalc:'))return;const n=k.slice(7);if(NOT_SHOW.includes(n))return;try{o[n]=JSON.parse(localStorage.getItem(k))}catch(e){}})}catch(e){}return o}
 function clearShowState(){try{Object.keys(localStorage).filter(k=>k.startsWith('avcalc:')&&!NOT_SHOW.includes(k.slice(7))).forEach(k=>localStorage.removeItem(k))}catch(e){}}
 function writeState(o){for(const k in o)if(!NOT_SHOW.includes(k))store.set(k,o[k])}
@@ -2139,6 +2146,7 @@ $('show-cur').addEventListener('blur',paintShowCur);
   $('opt-saveas').addEventListener('click',()=>SHARED.saveAs());
   $('opt-pick').addEventListener('click',()=>{if(SHARED.pickFolder)SHARED.pickFolder();else toast('This browser saves shows to your Downloads folder. Use Chrome or Edge on a computer to choose a folder.')});
   const acct=$('bt-account');acct.href='/account/?return='+encodeURIComponent(location.pathname);acct.hidden=false;
+  $('bt-home').hidden=false;$('bt-homesep').hidden=false; /* the way back to the BOHtools homepage */
     if (SHARED.watchAccount){ SHARED.watchAccount(p => paintAccount(acct, p)); addEventListener('online', () => paintAccount(acct)); addEventListener('offline', () => paintAccount(acct)); }
   $('bt-new').addEventListener('click',()=>SHARED.newShow());
   $('bt-open').addEventListener('click',()=>SHARED.open());
