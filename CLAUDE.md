@@ -16,6 +16,10 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Releasing (every change gets published)
 
+**For now (BOHtools look):** the redesign to match Video Wiring / BOHtools is done on the branch `bohtools-style`, which
+only the BOHtools preview uses. Push those changes to `bohtools-style` only; they go to the two branches below (and so
+live) once the owner approves the new look.
+
 The live site is GitHub Pages at `https://videostuff.github.io/AV_Calcs/`, deployed from the branch `claude/great-mendel-augco9`. The repo's default branch is `ccr-f8eb4809-68vjb4`. Push each change to both:
 
 ```bash
@@ -24,7 +28,7 @@ git push origin HEAD:ccr-f8eb4809-68vjb4
 ```
 
 Every published change bumps the version in three places, kept in step:
-1. `<p id="app-ver">vX.Y · date</p>` in the header of `index.html`
+1. `<span id="app-ver" class="appver">vX.Y</span>` in the top bar of `index.html`
 2. `const APP_VERSION='X.Y'` in `index.html` (written into downloaded show files)
 3. `const CACHE = 'avcalcs-X.Y'` in `sw.js`
 
@@ -32,7 +36,7 @@ Icon URLs in `index.html` and `manifest.webmanifest` carry a `?v=X.Y` query stri
 
 ## Architecture of index.html
 
-Layout, top to bottom: `<style>`, header (theme/Shows/Reset buttons + tab bar), one `<section class="view" id="v-<name>">` per tab (marked with `<!-- ===== NAME ===== -->`), then one script with sections marked `/* ---- NAME ---- */`.
+Layout, top to bottom: `<style>`, header (the top bar in Video Wiring's order: brand, show name, New/Open/Save, Export menu (share this tab, share the show, print power sheet), Account (on bohtools.com: "Sign in", or the signed-in person's name with a status dot, from the shared module's `watchAccount`), Options, Help; then the calculators as a segmented tab strip), the Options window (`#opt-dlg`, laid out like Video Wiring's: Theme dark/light/system (dark by default; on bohtools.com it is the site-wide `bohtools:theme` setting, shared with the homepage and the other tools, with `avcalc:theme` as the copy for anywhere else), Shows folder and Save as on bohtools.com, Saved shows elsewhere, Share the whole show, Reset with its question inside the window), the Help window (`#help-dlg`, Video Wiring's layout: quick start, then a searchable reference with a topic per calculator; it opens on the calculator you're on, and the ? key opens it; keep its topics in step when a calculator changes), one `<section class="view" id="v-<name>">` per tab (marked with `<!-- ===== NAME ===== -->`), then one script with sections marked `/* ---- NAME ---- */`.
 
 **Tabs and calculators.** `VIEWS` lists the tab ids and `show(v)` toggles `#v-<id>` (tab/hash routing). `CALC` maps a tab to its recalculation function (`calcStorage`, `calcProjector`, `calcScaling`, ...). Calculators are pure DOM reads (`num('id')`) to DOM writes; inputs marked `data-p` are persisted and wired to re-run their tab's `CALC` function (see "shared wiring" at the bottom of the script).
 
@@ -48,7 +52,7 @@ Layout, top to bottom: `<style>`, header (theme/Shows/Reset buttons + tab bar), 
 
 **LED Wall tab.** `calcLed()` turns one panel type (`LED_PANELS` presets Diamond 2.6 and Graphite 2.6, or Custom; the preset spec fields are disabled and re-filled on every `calcLed()`, only Custom is editable; Graphite can add one row of half panels, `LED_GRAPHITE_HALF`) plus a panel count or target size into resolution, size, weight, power and processor fit. The processing readout says how many processors and boxes are needed: whole panels are packed onto outputs, boxes = outputs / `perBox`, processors = max(pixels / total capacity, boxes / boxes per processor). For SX40 + XD (`LED_SX40`: 9M px per SX40, 10 outputs per XD, 4 XDs per SX40 with no daisy chaining) per-output capacity is 525k px at 8-bit 60 Hz scaled by `8/bits x 60/fps` (10-bit is the default) (`ledPortCap`, an estimate; replace with Brompton's table if you have it). Redundancy is a full 1:1 backup: XD redundancy (on by default) doubles the boxes and the backup boxes count toward the processors' outputs; processor redundancy (off by default) doubles the processors only. Custom takes the equivalent numbers by hand. Its "Send to Power" button writes a service named LED into `power[dept]` (panels, plus SX40/XD rows including backups on the 120V list at `LED_GEAR_W` watts, for SX40 + XD only), and "Send to Res Scaling" fills `#sc-h`/`#sc-v` (and `#sc-hz` for 60/30 Hz), then each calls `show()`. The ROE panel figures were read from ROE's own spec PDFs; the Brompton figures came from datasheet text quoted in search results because Brompton's site was unreachable, so re-check them against the current Brompton datasheets if precision matters.
 
-**UI helpers worth reusing.** `twoTap(btn, action)` is the two-tap confirm used for every destructive button (the page has no `confirm()` dialogs). `toast(msg)`, `<dialog class="sheet">` for Shows/Share, `unit()`, `fx()`/`fa()` number formatters, and the `.ro` (readout), `.panel`, `.field`, `.btn`, `.pill` styles. Colour tokens are CSS variables with light and dark sets (`prefers-color-scheme` plus `[data-theme]`); use the tokens, not literal colours.
+**UI helpers worth reusing.** `twoTap(btn, action)` is the two-tap confirm used for destructive buttons on the calculators (Reset everything asks inside the Options window instead) (the page has no `confirm()` dialogs). `toast(msg)`, `<dialog class="sheet">` for Shows/Share, `unit()`, `fx()`/`fa()` number formatters, and the `.ro` (readout), `.panel`, `.field`, `.btn`, `.pill` styles. Colour tokens are CSS variables with light and dark sets (`prefers-color-scheme` plus `[data-theme]`); use the tokens, not literal colours.
 
 ## Data you may need to keep correct
 

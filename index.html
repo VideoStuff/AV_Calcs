@@ -6,12 +6,12 @@
 <title>AV Show Calculators</title>
 <meta name="description" content="Field calculators for live AV shows: storage, power, projection, LED pixels, camera lenses and resolution scaling.">
 <meta name="theme-color" content="#FFFFFF" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#171E26" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#10141C" media="(prefers-color-scheme: dark)">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="AV Calcs">
-<script>try{var t=JSON.parse(localStorage.getItem('avcalc:theme'));if(t==='dark'||t==='light')document.documentElement.dataset.theme=t}catch(e){}</script>
+<script>try{var t=null;try{t=JSON.parse(localStorage.getItem('bohtools:theme'))}catch(e){}if(t!=='dark'&&t!=='light'&&t!=='system')t=JSON.parse(localStorage.getItem('avcalc:theme'));if(t==='system')t=matchMedia('(prefers-color-scheme: light)').matches?'light':'dark';if(t==='dark'||t==='light')document.documentElement.dataset.theme=t}catch(e){}</script>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="favicon-32.png?v=2.8" type="image/png" sizes="32x32">
 <link rel="icon" href="favicon.ico?v=2.8" sizes="any">
@@ -19,40 +19,157 @@
 <style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&family=Barlow+Condensed:wght@500;600;700&family=JetBrains+Mono:wght@400;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Sans+Condensed:wght@500;600;700&family=IBM+Plex+Mono:wght@400;600&display=swap">
 <style>
 /* Layout: sticky header with a scrolling row of tool tabs; one centred column per tool, inputs beside readouts on wide screens and stacked on phones */
+/* Colours and fonts: the same as Video Wiring and every BOHtools tool (dark unless Light is chosen; palette "Program Blue": blue accent; IBM Plex). */
 :root{
-  --bg:#EDF0F3; --surface:#FFFFFF; --surface-2:#E5EAEF; --ink:#16202A; --muted:#566370; --line:#CDD5DD;
-  --accent:#B86A00; --accent-ink:#8A4F00; --accent-soft:rgba(184,106,0,.13); --on-accent:#1A1205;
-  --good:#1F7144; --good-soft:rgba(31,113,68,.13); --warn:#8E5C00; --warn-soft:rgba(214,150,0,.18); --bad:#B0302A; --bad-soft:rgba(176,48,42,.12);
-  --f-display:"Barlow Condensed","Arial Narrow","Roboto Condensed",system-ui,sans-serif;
-  --f-body:"Barlow",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
-  --f-mono:"JetBrains Mono",ui-monospace,SFMono-Regular,Consolas,monospace;
-  --r:10px;
+  --bg:#10141C; --surface:#171D29; --surface-2:#1F2735; --ink:#E6EAF2; --muted:#9BA6BA; --line:#2A3345;
+  --accent:#60A5FA; --accent-ink:#93C5FD; --accent-soft:rgba(96,165,250,.14); --on-accent:#071A33;
+  --good:#34D399; --good-soft:rgba(52,211,153,.15); --warn:#FBBF24; --warn-soft:rgba(251,191,36,.16); --bad:#F87171; --bad-soft:rgba(248,113,113,.15);
+  --f-display:"IBM Plex Sans Condensed","IBM Plex Sans","Arial Narrow",system-ui,sans-serif;
+  --f-body:"IBM Plex Sans","Segoe UI",system-ui,-apple-system,Roboto,sans-serif;
+  --f-mono:"IBM Plex Mono",ui-monospace,SFMono-Regular,Consolas,monospace;
+  --bar-line:#000; --hover:#1F2735; --seg:#0B0E15; --on:#2A3345;
+  --r:8px;
+  color-scheme:dark;
 }
-@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
-  --bg:#10151B; --surface:#171E26; --surface-2:#1F2832; --ink:#E3E8EE; --muted:#97A3AF; --line:#2D3843;
-  --accent:#F0A43A; --accent-ink:#F5B663; --accent-soft:rgba(240,164,58,.15);
-  --good:#5BC287; --good-soft:rgba(91,194,135,.15); --warn:#E9B44C; --warn-soft:rgba(233,180,76,.16); --bad:#F07167; --bad-soft:rgba(240,113,103,.15);
-  color-scheme:dark}}
-:root[data-theme="dark"]{
-  --bg:#10151B; --surface:#171E26; --surface-2:#1F2832; --ink:#E3E8EE; --muted:#97A3AF; --line:#2D3843;
-  --accent:#F0A43A; --accent-ink:#F5B663; --accent-soft:rgba(240,164,58,.15);
-  --good:#5BC287; --good-soft:rgba(91,194,135,.15); --warn:#E9B44C; --warn-soft:rgba(233,180,76,.16); --bad:#F07167; --bad-soft:rgba(240,113,103,.15);
-  color-scheme:dark}
+:root[data-theme="light"]{
+  --bg:#F7F9FC; --surface:#FFFFFF; --surface-2:#EEF2F8; --ink:#0E1726; --muted:#4A5872; --line:#D6DEEA;
+  --accent:#2563EB; --accent-ink:#1D4ED8; --accent-soft:rgba(37,99,235,.10); --on-accent:#FFFFFF;
+  --bar-line:#E2E8F0; --hover:#EEF2F8; --seg:#EEF2F8; --on:#FFFFFF;
+  --good:#047857; --good-soft:rgba(4,120,87,.12); --warn:#B45309; --warn-soft:rgba(180,83,9,.14); --bad:#DC2626; --bad-soft:rgba(220,38,38,.10);
+  color-scheme:light}
 
 html{background:var(--bg)}
 body{background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:16px;line-height:1.45;-webkit-text-size-adjust:100%}
 *,*::before,*::after{box-sizing:border-box}
 [hidden]{display:none!important}
-body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--surface)}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--bg)}
 .wrap{max-width:1080px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
 
 /* header */
-.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--surface);border-bottom:1px solid var(--line)}
-.top-in{display:flex;align-items:center;gap:12px;padding-block:12px 4px}
-.logo{flex:none;width:40px;height:40px;border-radius:9px;display:block;box-shadow:0 0 0 1px var(--line)}
+/* Top bar: the same order, sizes and look as Video Wiring's (13px text, 15px icons, transparent buttons, an Export in the accent colour).
+   Row 1: name and file buttons on the left, Export and the account/theme buttons on the right. Row 2: the calculators. */
+.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--bg);border-bottom:1px solid var(--bar-line);font-size:13px;line-height:1.3}
+.bar{display:flex;flex-wrap:wrap;align-items:center;gap:6px;padding:7px max(12px,env(safe-area-inset-right,0px)) 7px max(12px,env(safe-area-inset-left,0px))}
+.bt-brand{display:flex;align-items:center;gap:8px;margin:0 4px 0 0;font:700 13px var(--f-body);letter-spacing:.02em;white-space:nowrap;color:var(--ink)}
+.logo{flex:none;width:22px;height:22px;border-radius:5px;display:block}
+.bt-brand .appver{font-weight:500;font-size:11px;color:var(--muted)}
+.bt-name{font:600 13px var(--f-body);width:170px;min-width:0;border:1px solid transparent;border-radius:7px;padding:5px 8px;background:transparent;color:var(--ink);text-overflow:ellipsis}
+.bt-name::placeholder{color:var(--ink);opacity:1}
+.bt-name:hover{border-color:var(--line)}
+.bt-name:focus{border-color:var(--accent);outline:none}
+.bt-group{display:flex;gap:2px;align-items:center}
+.bt-group[hidden]{display:none}
+.bt-grow{flex:1 1 0;min-width:0}
+.bt-icon,.top .btn.bt-text{position:relative;display:inline-flex;align-items:center;justify-content:center;gap:6px;background:transparent;border:1px solid transparent;color:var(--muted);padding:5px 8px;border-radius:7px;font:500 13px var(--f-body);letter-spacing:0;cursor:pointer;text-decoration:none;white-space:nowrap}
+.bt-icon:hover,.top .btn.bt-text:hover{background:var(--hover);color:var(--ink);border-color:transparent}
+.top .ic{width:15px;height:15px;flex:none}
+.top .ic.caret{width:13px;height:13px;margin-left:-2px}
+#show-btn{max-width:42vw;overflow:hidden;text-overflow:ellipsis}
+.bt-icon.dirty::after{content:"";position:absolute;top:4px;right:4px;width:6px;height:6px;border-radius:50%;background:var(--accent)}
+/* Options window: the same layout as Video Wiring's (sections, one setting per row with a short hint, Done at the bottom). */
+dialog.opt-dlg{border:1px solid var(--line);border-radius:14px;background:var(--surface);color:var(--ink);padding:0;width:min(580px,calc(100vw - 24px));max-width:none;max-height:calc(100vh - 40px);box-shadow:0 30px 80px rgba(0,0,0,.55);font:13px/1.4 var(--f-body)}
+dialog.opt-dlg[open]{display:flex;flex-direction:column}
+dialog.opt-dlg::backdrop{background:rgba(5,8,14,.6);-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px)}
+:root[data-theme="light"] dialog.opt-dlg::backdrop{background:rgba(15,23,42,.35)}
+.opt-head{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:14px 18px;border-bottom:1px solid var(--line);font-size:15px}
+.opt-x{border:0;background:transparent;color:var(--muted);padding:3px 8px;border-radius:6px;cursor:pointer;font:14px var(--f-body);min-height:0}
+.opt-x:hover{background:var(--hover);color:var(--ink)}
+.opt-body{padding:0 18px 16px;overflow:auto;min-height:0;flex:1 1 auto}
+.opt-title{font-weight:600;margin:18px 0 4px;color:var(--muted);font-size:10.5px;text-transform:uppercase;letter-spacing:.08em;display:flex;align-items:center;gap:8px}
+.opt-title::after{content:"";flex:1;height:1px;background:var(--line)}
+.opt-row{display:flex;align-items:center;justify-content:space-between;gap:8px 16px;padding:8px 0;border-bottom:1px solid color-mix(in srgb,var(--line) 55%,transparent)}
+.opt-row:last-child{border-bottom:0}
+.opt-row[hidden]{display:none}
+.opt-text{display:flex;flex-direction:column;gap:2px;min-width:0;flex:1 1 200px}
+.opt-text b{font-weight:600}
+.opt-text span{font-size:11.5px;color:var(--muted)}
+.opt-text kbd{font:600 10.5px var(--f-mono);border:1px solid var(--line);border-radius:4px;padding:0 4px;color:var(--muted)}
+.opt-dlg .choice{display:flex;flex:none;background:var(--seg);border:1px solid var(--line);border-radius:9px;padding:2px;gap:0;margin:0}
+.opt-dlg .choice button{border:0;background:transparent;padding:4px 12px;border-radius:7px;color:var(--muted);font:500 13px var(--f-body);letter-spacing:0;cursor:pointer;min-height:0;box-shadow:none}
+.opt-dlg .choice button:hover{color:var(--ink)}
+.opt-dlg .choice button[aria-checked="true"],.opt-dlg .choice button[aria-pressed="true"]{background:var(--on);color:var(--accent);font-weight:600}
+.opt-sw{position:relative;flex:none;width:38px;height:22px;border-radius:22px;background:var(--on);border:1px solid var(--line);cursor:pointer;padding:0;min-height:0}
+.opt-sw::after{content:"";position:absolute;top:2px;left:2px;width:16px;height:16px;border-radius:50%;background:var(--muted);transition:transform .15s,background .15s}
+.opt-sw[aria-pressed="true"]{background:var(--accent);border-color:var(--accent)}
+.opt-sw[aria-pressed="true"]::after{transform:translateX(16px);background:var(--on-accent)}
+.opt-btn{flex:none;border:1px solid var(--line);background:var(--surface-2);color:var(--ink);border-radius:7px;padding:4px 10px;font:500 12.5px var(--f-body);letter-spacing:0;cursor:pointer;white-space:nowrap;min-height:0}
+.opt-btn:hover{border-color:var(--muted)}
+.opt-btn.danger{color:var(--bad);border-color:color-mix(in srgb,var(--bad) 60%,transparent)}
+.opt-btn.danger-solid{background:var(--bad);border-color:var(--bad);color:#fff}
+.opt-danger{border:1px solid color-mix(in srgb,var(--bad) 35%,transparent);border-radius:10px;padding:2px 12px}
+.opt-confirm{padding:4px 0 10px}
+.opt-confirm p{margin:0 0 8px;background:color-mix(in srgb,var(--warn) 12%,transparent);border:1px solid color-mix(in srgb,var(--warn) 40%,transparent);border-radius:8px;padding:8px 10px;font-size:12px}
+.opt-confirm div{display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap}
+.opt-note{margin:16px 0 0;font-size:11.5px;color:var(--muted)}
+.opt-foot{display:flex;justify-content:flex-end;gap:8px;padding:12px 18px;border-top:1px solid var(--line)}
+.opt-done{background:var(--accent);border:1px solid var(--accent);color:var(--on-accent);font:600 13px var(--f-body);letter-spacing:0;padding:6px 18px;border-radius:7px;cursor:pointer;min-height:0}
+.opt-done:hover{filter:brightness(1.08)}
+/* Account button (as in Video Wiring): "Sign in", or a dot for the account's state and the person's name */
+.bt-acct .acct-lbl{max-width:130px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.bt-acct .acct-lbl:empty{display:none}
+.acct-dot{width:8px;height:8px;border-radius:50%;flex:none;background:#FBBF24}
+.acct-dot.ok{background:#34D399}
+.acct-dot.bad{background:#F87171}
+.acct-dot[hidden]{display:none}
+@media (max-width:600px){.bt-acct .acct-lbl{display:none}}
+/* Help window: Video Wiring's "How to use" layout. A quick start, then a searchable reference of topics that open and close. */
+dialog.help-dlg{width:min(720px,calc(100vw - 24px))}
+.help-ver{font-weight:500;font-size:12px;color:var(--muted);margin-left:6px}
+.help-body{color:color-mix(in srgb,var(--ink) 80%,var(--surface))}
+.help-body h4{margin:18px 0 6px;color:var(--accent);font-size:12px;text-transform:uppercase;letter-spacing:.06em}
+.help-body b,.help-body strong{color:var(--ink)}
+.help-body kbd{font:600 11px var(--f-mono);border:1px solid var(--line);border-bottom-width:2px;border-radius:4px;padding:0 5px;color:var(--ink);background:var(--surface-2);white-space:nowrap}
+.help-body code{font:12px var(--f-mono)}
+.help-body a{color:var(--accent)}
+.help-intro{background:var(--surface-2);border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin-top:16px;font-size:12.5px}
+.help-intro p{margin:0}.help-intro p+p{margin-top:6px}
+.help-quick{margin:0;padding-left:20px;line-height:1.6}
+.help-quick li{margin-bottom:4px}
+.help-search{display:block;width:100%;margin:4px 0 10px;font:13px var(--f-body);color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:7px;padding:7px 10px;min-height:0}
+.help-search:focus{outline:none;border-color:var(--accent)}
+.help-none{margin:10px 0;color:var(--muted)}
+.help-sec{border-top:1px solid var(--line);padding:2px 0;margin:0}
+.help-sec > summary{cursor:pointer;padding:8px 2px;color:var(--accent);font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;list-style:none}
+.help-sec > summary::-webkit-details-marker{display:none}
+.help-sec > summary::before{content:"▸";display:inline-block;width:14px;transition:transform .12s}
+.help-sec[open] > summary::before{transform:rotate(90deg)}
+.help-sec ul{margin:0 0 10px;padding-left:18px;line-height:1.6}
+.help-sec p{margin:0 0 8px;line-height:1.6}
+.help-sec li{margin-bottom:3px}
+@media (max-width:520px){.opt-row:has(> .choice){flex-wrap:wrap}.opt-row:has(> .choice) > .opt-text{flex-basis:100%}}
+.sr{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+.exp-wrap{position:relative}
+.bt-export{display:inline-flex;align-items:center;gap:6px;background:var(--accent);border:1px solid var(--accent);color:var(--on-accent);font:600 13px var(--f-body);padding:5px 10px;border-radius:7px;cursor:pointer;white-space:nowrap}
+.bt-export:hover{filter:brightness(1.08)}
+.bt-menu{position:absolute;right:0;top:calc(100% + 6px);z-index:20;min-width:250px;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:4px;box-shadow:0 10px 30px rgba(0,0,0,.35);display:flex;flex-direction:column}
+.bt-menu button{display:flex;flex-direction:column;align-items:flex-start;gap:1px;text-align:left;background:none;border:0;border-radius:7px;padding:7px 10px;color:var(--ink);font:500 13px var(--f-body);cursor:pointer}
+.bt-menu button small{font-size:11.5px;color:var(--muted);font-weight:400}
+.bt-menu button:hover:not(:disabled),.bt-menu button:focus-visible{background:var(--hover)}
+.bt-menu button:disabled{opacity:.45;cursor:default}
+.bt-break{display:none}
+/* the calculators: Video Wiring's segmented switcher, centred, sliding sideways when the window is too narrow for all eight */
+.tabs-row{display:flex;overflow-x:auto;padding:0 max(12px,env(safe-area-inset-right,0px)) 8px max(12px,env(safe-area-inset-left,0px));scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.tabs-row::-webkit-scrollbar{display:none}
+/* a soft fade on whichever side has more calculators to slide to */
+.tabs-row.more-r{-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 36px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 36px),transparent)}
+.tabs-row.more-l{-webkit-mask-image:linear-gradient(90deg,transparent,#000 36px);mask-image:linear-gradient(90deg,transparent,#000 36px)}
+.tabs-row.more-l.more-r{-webkit-mask-image:linear-gradient(90deg,transparent,#000 36px,#000 calc(100% - 36px),transparent);mask-image:linear-gradient(90deg,transparent,#000 36px,#000 calc(100% - 36px),transparent)}
+.tabs.seg{display:flex;flex-wrap:nowrap;flex:none;gap:2px;margin-inline:auto;background:var(--seg);border:1px solid var(--line);border-radius:9px;padding:2px}
+.tabs .tab{flex:none;font:500 13px var(--f-body);padding:5px 12px;border-radius:7px;border:0;background:transparent;color:var(--muted);cursor:pointer;white-space:nowrap;letter-spacing:0}
+.tabs .tab:hover{color:var(--ink)}
+.tabs .tab[aria-selected="true"]{background:var(--on);color:var(--accent)}
+/* a little narrower: no version number, narrower name */
+@media (max-width:760px){.bt-brand .appver{display:none} .bt-name{width:130px}}
+/* phones: row 1 is the name and the account/theme buttons; row 2 the file buttons and Export; row 3 the calculators */
+@media (max-width:600px){
+  .bt-brand{order:1} .bt-name,#show-btn{order:2;flex:1 1 90px;width:auto} .bt-end{order:3;margin-left:auto}
+  #show-btn{justify-content:flex-start}
+  .bt-break{display:block;order:4;flex-basis:100%;height:0}
+  #bt-shows{order:5} .bt-grow{order:6} .exp-wrap{order:7}
+}
 h1{font-family:var(--f-display);font-weight:700;font-size:1.35rem;letter-spacing:.01em;margin:0;line-height:1.1}
 .btn.mini-btn{padding:3px 9px;font-size:.8rem}
 .field input:disabled{opacity:.75;cursor:not-allowed;color:var(--ink);-webkit-text-fill-color:var(--ink)}
@@ -87,8 +204,6 @@ dialog.sheet::backdrop{background:rgba(0,0,0,.45)}
 .show-item.cur .nm b::after{content:" · open";color:var(--accent-ink);font-weight:600;font-size:.8rem}
 .show-item .btn{padding:5px 10px;font-size:.85rem}
 .share-text{width:100%;min-height:180px;font-family:var(--f-mono);font-size:.8rem}
-#show-btn{max-width:42vw;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-@media (max-width:480px){#theme-lbl{display:none}}
 .c-leg{grid-area:leg;display:flex;flex-direction:column;gap:3px;min-width:0}
 .c-leg output{font-family:var(--f-mono);font-size:.82rem;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 #print-sheet{display:none}
@@ -111,18 +226,7 @@ dialog.sheet::backdrop{background:rgba(0,0,0,.45)}
   #print-sheet .sum b{display:block;font-size:14pt}
   #print-sheet .fine{font-size:8.5pt;color:#444;margin-top:10pt}
 }
-.top-act{margin-left:auto;display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
-.top-act .btn{padding:6px 11px;font-size:.88rem}
-.bt-shows{display:flex;gap:6px;flex-wrap:wrap;align-items:center;justify-content:flex-end}
-.bt-shows[hidden]{display:none}
-.show-cur{font-size:.85rem;color:var(--muted);max-width:30vw;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;margin-right:2px}
 .btn.dirty::after{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--accent);margin-left:6px;vertical-align:middle}
-.top-in p{margin:0;font-size:.74rem;color:var(--muted);letter-spacing:.08em;text-transform:uppercase}
-.tabs{display:flex;gap:6px;overflow-x:auto;padding-block:8px 10px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
-.tabs::-webkit-scrollbar{display:none}
-.tab{flex:none;font-family:var(--f-display);font-weight:600;font-size:1rem;letter-spacing:.03em;padding:6px 14px;border-radius:999px;border:1px solid var(--line);background:var(--surface);color:var(--muted);cursor:pointer}
-.tab:hover{color:var(--ink)}
-.tab[aria-selected="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
 
 main{padding-block:20px 56px}
 .view-head{display:flex;flex-direction:column;gap:2px;margin-bottom:16px}
@@ -287,6 +391,108 @@ details.fold>summary:hover{border-color:var(--muted)}
 <body>
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
+<dialog class="opt-dlg help-dlg" id="help-dlg" aria-labelledby="help-title">
+  <div class="opt-head"><strong id="help-title">How to use <span class="help-ver">AV Calcs v<span id="help-ver"></span></span></strong><button class="opt-x" type="button" data-helpclose aria-label="Close">✕</button></div>
+  <div class="opt-body help-body">
+    <div class="help-intro"><p>Field calculators for live AV shows: storage, 3-phase power, projection, pixel density, LED walls, camera lenses, resolution scaling with EDID files, and a cabling reference.</p><p><b>Check the numbers</b> against your equipment's specifications before you rely on them for a show.</p></div>
+    <h4>Quick start</h4>
+    <ol class="help-quick">
+      <li><b>Pick a calculator</b> in the row under the top bar.</li>
+      <li><b>Type your numbers.</b> Results update as you type, and every calculator remembers its numbers in this browser.</li>
+      <li><b>Share or print</b> with <b>Export</b>: a link to one calculator or the whole show, or the power sheet.</li>
+      <li><b>Save</b> keeps every calculator together as a show, to open again later or on another computer.</li>
+    </ol>
+    <h4>Reference</h4>
+    <input class="help-search" id="help-search" type="search" placeholder="Search the help: e.g. EDID, lumens, redundancy, share…" aria-label="Search the help">
+    <div class="help-none" id="help-none" hidden></div>
+    <div id="help-topics">
+<details class="help-sec" data-topic="storage"><summary>Storage</summary><ul>
+<li>Drive space for a recording. Choose the <b>resolution</b>, <b>frame rate</b> and <b>codec</b>, how many <b>hours</b> each record runs, and the <b>number of records</b> (for example one per camera).</li>
+<li><b>Storage needed</b> shows the space for all records, per record, and the bitrate with headroom included. The table under it lists every codec side by side; tap a row to switch codec.</li>
+<li>Sizes are in decimal gigabytes and terabytes, as printed on drive labels (Windows and some apps show about 7% less). Progressive scan is assumed.</li>
+</ul></details>
+<details class="help-sec" data-topic="power"><summary>3-Phase Power</summary><ul>
+<li>Amps per phase on a <b>208V three-phase</b> service. Pick the department (<b>Video</b>, <b>Audio</b> or <b>Lighting</b>); each can have several services (<b>+ Add service</b>), each with its own name.</li>
+<li>Add <b>208V items</b> and <b>120V items</b> with how many of each. The <b>Device wattage list</b> has common gear at its maximum rating; you can also type your own wattage.</li>
+<li>Items are spread across the three legs as evenly as their quantities allow, and the <b>busiest leg</b> sets the rating: its amps ÷ 0.8, because a show load counts as continuous.</li>
+<li><b>Print power sheet</b> (here, or Export → Print power sheet) prints the service for the distro crew. <b>Clear this service</b> empties it.</li>
+</ul></details>
+<details class="help-sec" data-topic="projector"><summary>Projector</summary><ul>
+<li>Image size, brightness, throw and lens shift. Pick a <b>projector</b> (Panasonic and Barco models fill in their rated lumens and the matching lens table) or type <b>custom lumens</b>.</li>
+<li>Set the <b>aspect ratio</b>, <b>image height</b> and <b>screen gain</b>. Results: image width, diagonal, <b>brightness on screen</b> in foot-lamberts, <b>recommended lumens</b> (the Encore standard: width × height × 50) and lumens per square foot.</li>
+<li><b>Throw distance</b> and <b>lens throw ratio</b> are linked: change either and the other updates to match the image width.</li>
+<li>The lens table highlights the lenses that cover your throw ratio, with their horizontal and vertical <b>shift</b> in percent and in feet. The fixed ET-D75LE95 lens has its placement distances and a layout drawing, and <b>weights</b> are listed in pounds and kilograms.</li>
+</ul></details>
+<details class="help-sec" data-topic="pixels"><summary>Pixel Density</summary><ul>
+<li>Turns real surface sizes into canvas pixels using one <b>reference screen</b>: give its vertical pixels and vertical size.</li>
+<li>Add <b>surfaces</b> by size and each gets its pixels at the same density, so content lines up across different screens.</li>
+<li>The <b>Feet ⇄ meters</b> box converts between feet, inches, decimal feet, meters and millimeters.</li>
+</ul></details>
+<details class="help-sec" data-topic="led"><summary>LED Wall</summary><ul>
+<li>Choose a <b>panel</b> (ROE Diamond 2.6, Graphite 2.6, or Custom to type your own), then size the wall by <b>number of panels</b> or by a <b>target size</b>. Graphite can add one row of half panels.</li>
+<li>Results: <b>resolution</b>, <b>size</b>, <b>weight</b>, and <b>power</b> (maximum and typical) at 208V or 120V.</li>
+<li><b>Processing</b> works out how many processors and boxes are needed, from the bit depth and frame rate. For Brompton SX40 + XD the figures are estimates: check them against Brompton's datasheets. <b>XD redundancy</b> (on by default) doubles the boxes; <b>processor redundancy</b> doubles the processors.</li>
+<li><b>Send to Power</b> adds the wall as an LED service on the 3-Phase Power tab; <b>Send to Res Scaling</b> copies its resolution there.</li>
+</ul></details>
+<details class="help-sec" data-topic="camera"><summary>Camera Lens</summary><ul>
+<li>Lens size versus subject distance. Give the <b>distance to the subject</b> and the camera's <b>sensor</b> (2/3", Super 35, Full Frame or 1.0-type).</li>
+<li>For a <b>focal length</b>, the results show how wide and tall the frame is at that distance.</li>
+<li>The lens table lists each lens's <b>widest</b> and <b>tightest</b> frame at that distance, and with a 2× extender.</li>
+</ul></details>
+<details class="help-sec" data-topic="scaling"><summary>Res Scaling</summary><ul>
+<li>Type a canvas size (<b>horizontal</b> × <b>vertical</b>) to list smaller resolutions with exactly the same aspect ratio, stepping in 8-pixel increments by height or by width.</li>
+<li>Each size shows its <b>pixel clock</b> at the chosen refresh rate and whether it fits an <b>Aquilon</b> input.</li>
+<li><b>EDID</b>: export an EDID file (.bin) for a size, for HDMI 2.0, DisplayPort 1.2 or 1.4. Test it on your hardware before the show.</li>
+</ul></details>
+<details class="help-sec" data-topic="cables"><summary>Cabling</summary><ul>
+<li>Reference tables for <b>SDI</b>, <b>HDMI</b>, <b>DisplayPort</b>, <b>twisted pair</b> and <b>fiber</b>: link rate, the top format each carries, and practical run lengths.</li>
+<li>Lengths are typical passive runs on good cable; equipment and cable quality move them both ways, so test long runs before the show.</li>
+</ul></details>
+<details class="help-sec" data-topic="shows"><summary>Shows, sharing and saving</summary><ul>
+<li>Every calculator keeps its numbers in this browser as you type, so closing the page doesn't lose them.</li>
+<li>A <b>show</b> is all the calculators together. On bohtools.com, <b>New</b>, <b>Open</b> and <b>Save</b> at the top work with shows (see Your BOHtools account). Elsewhere, the <b>Shows</b> button keeps named shows in this browser.</li>
+<li>Click the show name at the top to rename it.</li>
+<li><b>Save as</b> (the button next to Save, or Ctrl+Shift+S) saves a copy under a new name, to try something different: the copy becomes the open show and the original stays as it was.</li>
+<li><b>Export</b> → <b>Share this calculator</b> makes a link (and a text summary) with that calculator's numbers; <b>Share the whole show</b> makes a link that opens every calculator. Where the device has a share menu (phones, tablets and some computers) it opens; otherwise the link is copied.</li>
+</ul></details>
+<details class="help-sec" data-topic="settings"><summary>Options</summary><ul>
+<li>The gear opens <b>Options</b>: <b>Theme</b> (Dark, the default; Light; or System, which follows your computer), the shows folder, Save as, and <b>Reset every calculator</b>, which puts every calculator back to its starting numbers. Saved shows are kept.</li>
+</ul></details>
+<details class="help-sec" data-topic="account"><summary>Your BOHtools account</summary><ul>
+<li><b>One account for every BOHtools tool.</b> On bohtools.com, the person icon at the top opens your account page. Sign in with Google or an email and password.</li>
+<li><b>New accounts wait for approval.</b> Until then the tools work as usual and save shows on this computer.</li>
+<li><b>Once approved,</b> <b>Save</b> puts the show in your account and <b>Open</b> lists your shows, on any computer you sign in on. Your shows are private: nobody else can open them.</li>
+<li><b>Not signed in, or away from bohtools.com:</b> Save asks for a shows folder on this computer the first time (Chrome or Edge on a computer), or downloads the show file in other browsers. Open lists the shows in that folder, or opens a file you pick.</li>
+<li><b>The same New, Open and Save</b> windows are in every BOHtools tool. A dot on the Save button means there are changes that aren't saved yet.</li>
+</ul></details>
+    </div>
+  </div>
+</dialog>
+<dialog class="opt-dlg" id="opt-dlg" aria-labelledby="opt-title">
+  <div class="opt-head"><strong id="opt-title">Options</strong><button class="opt-x" type="button" data-optclose aria-label="Close">✕</button></div>
+  <div class="opt-body">
+    <div class="opt-sec"><div class="opt-title">Appearance</div>
+      <div class="opt-row"><div class="opt-text"><b>Theme</b><span>Top bar, calculators and windows. System follows your computer. On bohtools.com this changes every BOHtools tool.</span></div><div class="choice" role="radiogroup" aria-label="Theme" id="theme-choice"><button type="button" role="radio" data-themev="dark">Dark</button><button type="button" role="radio" data-themev="light">Light</button><button type="button" role="radio" data-themev="system">System</button></div></div>
+    </div>
+    <div class="opt-sec" id="opt-folder" hidden><div class="opt-title">Shows folder</div>
+      <div class="opt-row"><div class="opt-text"><b>Folder on this computer</b><span>Where Save puts shows when you are not signed in to a BOHtools account (Chrome or Edge on a computer)</span></div><button class="opt-btn opt-act" type="button" id="opt-pick">Choose folder…</button></div>
+    </div>
+    <div class="opt-sec"><div class="opt-title">Data</div>
+      <div class="opt-row" id="opt-saveas-row" hidden><div class="opt-text"><b>Save show as…</b><span>Save the show under another name, in the same place Save uses (Ctrl+Shift+S)</span></div><button class="opt-btn opt-act" type="button" id="opt-saveas">Save as…</button></div>
+      <div class="opt-row" id="opt-shows-row"><div class="opt-text"><b>Saved shows</b><span>Shows kept in this browser: save, open, rename, or move them to a file</span></div><button class="opt-btn opt-act" type="button" id="opt-shows">Saved shows…</button></div>
+      <div class="opt-row"><div class="opt-text"><b>Share the whole show</b><span>A link that opens every calculator with these numbers</span></div><button class="opt-btn opt-act" type="button" id="opt-share">Share…</button></div>
+    </div>
+    <div class="opt-sec"><div class="opt-title">Reset</div>
+      <div class="opt-danger">
+      <div class="opt-row"><div class="opt-text"><b>Reset every calculator</b><span>Puts every calculator back to its starting numbers and empties the power lists. Saved shows are kept.</span></div><button class="opt-btn danger" type="button" id="reset-all">Reset…</button></div>
+        <div class="opt-confirm" id="reset-confirm" hidden><p>This can’t be undone. Numbers that aren’t in a saved show will be lost.</p><div><button class="opt-btn" type="button" id="reset-cancel">Cancel</button><button class="opt-btn danger-solid" type="button" id="reset-go">Reset everything</button></div></div>
+      </div>
+    </div>
+    <p class="opt-note">AV Calcs <b>v<span id="opt-ver"></span></b> · everything is saved in this browser automatically.</p>
+  </div>
+  <div class="opt-foot"><button class="opt-done" type="button" data-optclose>Done</button></div>
+</dialog>
+
 <dialog class="sheet" id="shows-dlg" aria-labelledby="shows-title"><div class="sheet-in">
   <div class="sheet-head"><h3 id="shows-title">Saved shows</h3><button class="btn" type="button" data-close>Close</button></div>
   <p class="note" style="margin:0">A show saves every tab's inputs, including the power lists for all departments. Shows are kept on this device; use Share or Download to move one to another device.</p>
@@ -301,19 +507,34 @@ details.fold>summary:hover{border-color:var(--muted)}
   <textarea class="share-text" id="share-text" readonly></textarea>
 </div></dialog>
 <div id="print-sheet" aria-hidden="true"></div>
-<header class="top">
-  <div class="wrap">
-    <div class="top-in">
-      <img class="logo" src="icon-192.png?v=2.8" width="40" height="40" alt="" aria-hidden="true">
-      <div><h1>AV Show Calculators</h1><p id="app-ver">v3.10 · Nov 29, 2026</p></div>
-      <div class="top-act">
-        <button class="btn" id="show-btn" type="button">Shows</button>
-        <span class="bt-shows" id="bt-shows" hidden><span class="show-cur" id="show-cur"></span><button class="btn" id="bt-new" type="button" title="Start a new show">New</button><button class="btn" id="bt-open" type="button" title="Open a show (Ctrl+O)">Open</button><button class="btn" id="bt-save" type="button" title="Save the show (Ctrl+S)">Save</button><button class="btn" id="bt-share" type="button" title="Share a link to this show">Share</button></span>
-        <button class="btn icon-btn" id="theme-btn" type="button" aria-pressed="false"><span aria-hidden="true" id="theme-ico">☾</span> <span id="theme-lbl">Dark</span></button>
-        <button class="btn danger" id="reset-all" type="button">Reset</button>
+<header class="top bt-bar">
+  <div class="bar">
+    <h1 class="bt-brand"><img class="logo" src="icon-192.png?v=2.8" width="22" height="22" alt="" aria-hidden="true">AV Calcs <span id="app-ver" class="appver" title="AV Show Calculators">v3.19</span></h1>
+    <input id="show-cur" class="bt-name" type="text" maxlength="80" placeholder="Untitled show" aria-label="Show name" title="Show name: click to rename" hidden>
+    <button class="btn bt-text" id="show-btn" type="button">Shows</button>
+    <div class="bt-group" id="bt-shows" role="group" aria-label="Show file" hidden>
+      <button class="bt-icon" id="bt-new" type="button" title="New show"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z M14 3v6h6 M12 13v5 M9.5 15.5h5"/></svg><span class="sr">New</span></button>
+      <button class="bt-icon" id="bt-open" type="button" title="Open a show (Ctrl+O)"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg><span class="sr">Open</span></button>
+      <button class="bt-icon" id="bt-save" type="button" title="Save the show (Ctrl+S)"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 3h11l3 3v13a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z M7 3v5h8V3 M7 21v-7h10v7"/></svg><span class="sr">Save</span></button>
+      <button class="bt-icon" id="bt-saveas" type="button" title="Save as: save a copy of the show under a new name, and keep working in the copy (Ctrl+Shift+S)"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 11V6l-3-3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h7 M8 3v5h7V3 M7 21v-7h5 M18 14v7 M14.5 17.5h7"/></svg><span class="sr">Save as</span></button>
+    </div>
+    <span class="bt-grow"></span>
+    <span class="bt-break" aria-hidden="true"></span>
+    <div class="exp-wrap">
+      <button class="bt-export" id="bt-export" type="button" aria-haspopup="menu" aria-expanded="false" aria-controls="exp-menu" title="Share or print"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12 M7 10l5 5 5-5 M5 21h14"/></svg>Export<svg class="ic caret" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
+      <div class="bt-menu" id="exp-menu" role="menu" hidden>
+        <button type="button" role="menuitem" id="exp-tab">Share this calculator…<small id="exp-tab-sub">A link with this tab's numbers</small></button>
+        <button type="button" role="menuitem" id="exp-show">Share the whole show…<small>A link that loads every tab</small></button>
+        <button type="button" role="menuitem" id="exp-print">Print power sheet<small id="exp-print-sub">From the 3-Phase Power tab</small></button>
       </div>
     </div>
-    <nav class="tabs" id="tabs" role="tablist" aria-label="Calculators">
+    <div class="bt-group bt-end">
+      <a class="bt-icon bt-acct" id="bt-account" href="/account/" title="Your BOHtools account" hidden><span class="acct-dot" hidden></span><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8z M4 21a8 8 0 0 1 16 0"/></svg><span class="acct-lbl"></span></a>
+      <button class="bt-icon" id="bt-options" type="button" aria-haspopup="dialog" title="Options"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6z M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg><span class="sr">Options</span></button>
+      <button class="bt-icon" id="bt-help" type="button" aria-haspopup="dialog" title="Help (?)"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18z M9.5 9a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.6v.6 M12 17h.01"/></svg><span class="sr">Help</span></button>
+    </div>
+  </div>
+  <nav class="tabs-row" aria-label="Calculators"><div class="tabs seg" id="tabs" role="tablist">
       <button class="tab" role="tab" data-v="storage">Storage</button>
       <button class="tab" role="tab" data-v="power">3-Phase Power</button>
       <button class="tab" role="tab" data-v="projector">Projector</button>
@@ -322,8 +543,7 @@ details.fold>summary:hover{border-color:var(--muted)}
       <button class="tab" role="tab" data-v="camera">Camera Lens</button>
       <button class="tab" role="tab" data-v="scaling">Res Scaling</button>
       <button class="tab" role="tab" data-v="cables">Cabling</button>
-    </nav>
-  </div>
+      </div></nav>
 </header>
 
 <main class="wrap">
@@ -846,7 +1066,7 @@ const clone=o=>JSON.parse(JSON.stringify(o));
 /* ---------------- shows, share links ---------------- */
 /* keys that are per-device preferences or bookkeeping, not part of a show */
 const NOT_SHOW=['theme','tab','shows','show'];
-const APP_VERSION='3.10';
+const APP_VERSION='3.19';
 function snapshot(){const o={};try{Object.keys(localStorage).forEach(k=>{if(!k.startsWith('avcalc:'))return;const n=k.slice(7);if(NOT_SHOW.includes(n))return;try{o[n]=JSON.parse(localStorage.getItem(k))}catch(e){}})}catch(e){}return o}
 function clearShowState(){try{Object.keys(localStorage).filter(k=>k.startsWith('avcalc:')&&!NOT_SHOW.includes(k.slice(7))).forEach(k=>localStorage.removeItem(k))}catch(e){}}
 function writeState(o){for(const k in o)if(!NOT_SHOW.includes(k))store.set(k,o[k])}
@@ -883,12 +1103,21 @@ document.querySelectorAll('dialog.sheet').forEach(d=>d.addEventListener('click',
 
 /* two-tap confirm for destructive buttons (the viewer has no confirm dialog) */
 /* theme: follows the device until the button is used, then sticks */
-function isDark(){const t=document.documentElement.dataset.theme;return t?t==='dark':matchMedia('(prefers-color-scheme: dark)').matches}
-function paintThemeBtn(){const d=isDark();$('theme-btn').setAttribute('aria-pressed',d);$('theme-lbl').textContent=d?'Light':'Dark';$('theme-ico').textContent=d?'☀':'☾';
-  document.querySelectorAll('meta[name="theme-color"]').forEach(m=>{m.removeAttribute('media');m.content=d?'#171E26':'#FFFFFF'})}
-$('theme-btn').addEventListener('click',()=>{const t=isDark()?'light':'dark';document.documentElement.dataset.theme=t;store.set('theme',t);paintThemeBtn()});
-matchMedia('(prefers-color-scheme: dark)').addEventListener('change',paintThemeBtn);
-paintThemeBtn();
+function isDark(){const t=document.documentElement.dataset.theme;return t?t==='dark':true} /* dark unless Light is chosen, like Video Wiring */
+/* theme: Dark (the default, as in Video Wiring), Light, or System (follows the computer); chosen in Options */
+/* on bohtools.com light / dark is one setting for the whole site (bohtools:theme); avcalc:theme keeps it anywhere else */
+const siteTheme=()=>{try{const v=JSON.parse(localStorage.getItem('bohtools:theme'));return['dark','light','system'].includes(v)?v:null}catch(e){return null}};
+const themePref=()=>{const v=siteTheme()||store.get('theme','dark');return['dark','light','system'].includes(v)?v:'dark'};
+function applyTheme(){
+  const p=themePref(),d=p==='dark'||(p==='system'&&!matchMedia('(prefers-color-scheme: light)').matches);
+  document.documentElement.dataset.theme=d?'dark':'light';
+  document.querySelectorAll('[data-themev]').forEach(b=>b.setAttribute('aria-checked',b.dataset.themev===p));
+  document.querySelectorAll('meta[name="theme-color"]').forEach(m=>{m.removeAttribute('media');m.content=d?'#10141C':'#F7F9FC'});
+}
+$('theme-choice').addEventListener('click',e=>{const b=e.target.closest('[data-themev]');if(!b)return;store.set('theme',b.dataset.themev);try{localStorage.setItem('bohtools:theme',JSON.stringify(b.dataset.themev))}catch(er){}applyTheme()});
+addEventListener('storage',e=>{if(e.key==='bohtools:theme')applyTheme()}); /* changed in another BOHtools tab */
+matchMedia('(prefers-color-scheme: light)').addEventListener('change',()=>{if(themePref()==='system')applyTheme()});
+applyTheme();
 
 function twoTap(btn,action){
   const label=btn.textContent;let t=null;
@@ -899,7 +1128,9 @@ function twoTap(btn,action){
   });
 }
 /* reset everything (inputs, power lists, tab, theme) back to defaults */
-twoTap($('reset-all'),()=>{
+$('reset-all').addEventListener('click',()=>{$('reset-confirm').hidden=false;$('reset-all').hidden=true;$('reset-cancel').focus()});
+$('reset-cancel').addEventListener('click',()=>{$('reset-confirm').hidden=true;$('reset-all').hidden=false});
+$('reset-go').addEventListener('click',()=>{
   showFlag('detach');
   try{Object.keys(localStorage).filter(k=>k.startsWith('avcalc:')&&k!=='avcalc:shows').forEach(k=>localStorage.removeItem(k))}catch(e){}
   location.replace(location.pathname);
@@ -1695,6 +1926,76 @@ document.querySelectorAll('[data-share]').forEach(b=>b.addEventListener('click',
   const v=b.dataset.share;shareOut($('v-'+v).querySelector('h2').textContent,tabText(v),linkFor(tabPacket(v)));
 }));
 
+function helpSearch(box, list, none){
+  const t = box.value.trim().toLowerCase(); let any = false;
+  list.querySelectorAll('details.help-sec').forEach(d => {
+    const topic = !!t && d.querySelector('summary').textContent.toLowerCase().includes(t); let n = 0;
+    d.querySelectorAll('li, p').forEach(el => { const show = !t || topic || el.textContent.toLowerCase().includes(t); el.style.display = show ? '' : 'none'; if (show) n++; });
+    d.style.display = n ? '' : 'none'; d.open = !!t && n > 0; if (n) any = true;
+  });
+  none.hidden = !(t && !any); if (!none.hidden) none.textContent = 'Nothing matches \u201c' + box.value.trim() + '\u201d.';
+}
+/* Help window (the ? in the top bar, or the ? key), laid out like Video Wiring's; it opens on the calculator you're on */
+{
+  const dlg=$('help-dlg'),box=$('help-search');
+  const open=()=>{
+    $('help-ver').textContent=APP_VERSION;box.value='';helpSearch(box,$('help-topics'),$('help-none'));
+    if(!dlg.open)dlg.showModal();
+    const v=VIEWS.find(x=>!$('v-'+x).hidden),d=dlg.querySelector('[data-topic="'+v+'"]');
+    if(d){d.open=true;d.scrollIntoView({block:'start'})}
+  };
+  $('bt-help').addEventListener('click',open);
+  box.addEventListener('input',()=>helpSearch(box,$('help-topics'),$('help-none')));
+  dlg.addEventListener('click',e=>{if(e.target===dlg||e.target.closest('[data-helpclose]'))dlg.close()});
+  document.addEventListener('keydown',e=>{if(e.key==='?'&&!/^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName)&&!e.target.isContentEditable&&!dlg.open&&!document.querySelector('dialog[open]')){e.preventDefault();open()}});
+}
+
+/* Account button: "Sign in", or the signed-in person with a dot (green approved, amber waiting or offline, red blocked) */
+function paintAccount(btn, p){
+  if (p) btn._p = p; p = btn._p || {state: 'loading'};
+  const dot = btn.querySelector('.acct-dot'), lbl = btn.querySelector('.acct-lbl'), off = navigator.onLine === false;
+  if (p.state === 'signed-in'){
+    const who = p.name || p.email || 'Your account', mail = p.email || who;
+    const st = off ? 'warn' : p.status === 'approved' ? 'ok' : p.status === 'blocked' ? 'bad' : p.status === 'pending' ? 'warn' : '';
+    lbl.textContent = who; dot.className = 'acct-dot ' + st; dot.hidden = !st;
+    btn.title = off ? mail + ': offline, so shows save on this computer until the connection is back'
+      : p.status === 'pending' ? mail + ': waiting for approval' : p.status === 'blocked' ? mail + ': account blocked' : 'Signed in as ' + mail;
+  } else if (p.state === 'signed-out'){ lbl.textContent = 'Sign in'; dot.hidden = true; btn.title = 'Sign in to keep your shows in your BOHtools account'; }
+  else { lbl.textContent = ''; dot.hidden = true; btn.title = 'Checking your BOHtools account…'; }
+}
+/* ---------------- Options window (the gear in the top bar), laid out like Video Wiring's ---------------- */
+{
+  const dlg=$('opt-dlg');
+  const close=()=>{if(dlg.open)dlg.close()};
+  $('bt-options').addEventListener('click',()=>{$('opt-ver').textContent=APP_VERSION;$('reset-confirm').hidden=true;$('reset-all').hidden=false;applyTheme();dlg.showModal()});
+  dlg.addEventListener('click',e=>{if(e.target===dlg||e.target.closest('[data-optclose]'))close()});
+  /* buttons that open something of their own close the window first, so nothing ends up behind it */
+  dlg.addEventListener('click',e=>{if(e.target.closest('.opt-act'))close()},true);
+  $('opt-shows').addEventListener('click',()=>$('show-btn').click());
+  $('opt-share').addEventListener('click',()=>{const n=store.get('show','')||'Untitled show';shareOut(n,`AV Show Calculators — show “${n}”. Open the link to load every tab's inputs.`,linkFor({k:'show',n,d:snapshot()}))});
+}
+
+/* ---------------- Export menu in the top bar ---------------- */
+{
+  const btn=$('bt-export'),menu=$('exp-menu');
+  const cur=()=>VIEWS.find(v=>!$('v-'+v).hidden)||'storage';
+  const close=()=>{menu.hidden=true;btn.setAttribute('aria-expanded','false')};
+  btn.addEventListener('click',e=>{
+    e.stopPropagation();
+    if(!menu.hidden){close();return}
+    const v=cur(),onPower=v==='power',hasShare=!!document.querySelector('[data-share="'+v+'"]');
+    $('exp-tab').disabled=!hasShare;
+    $('exp-tab-sub').textContent=hasShare?'A link with the '+$('v-'+v).querySelector('h2').textContent+' numbers':'This tab is a reference, nothing to share';
+    $('exp-print').disabled=!onPower;$('exp-print-sub').textContent=onPower?'Opens the print window':'Open the 3-Phase Power tab first';
+    menu.hidden=false;btn.setAttribute('aria-expanded','true');(menu.querySelector('button:not(:disabled)')||menu).focus();
+  });
+  document.addEventListener('click',e=>{if(!menu.hidden&&!menu.contains(e.target))close()});
+  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!menu.hidden){close();btn.focus()}});
+  $('exp-tab').addEventListener('click',()=>{close();const b=document.querySelector('[data-share="'+cur()+'"]');if(b)b.click()});
+  $('exp-show').addEventListener('click',()=>{close();const n=store.get('show','')||'Untitled show';shareOut(n,`AV Show Calculators — show “${n}”. Open the link to load every tab's inputs.`,linkFor({k:'show',n,d:snapshot()}))});
+  $('exp-print').addEventListener('click',()=>{close();$('pw-print').click()});
+}
+
 /* ---------------- saved shows ---------------- */
 function paintShowBtn(){const n=store.get('show','');$('show-btn').textContent=n?'Show: '+n:'Shows';$('show-btn').title=n||'Saved shows'}
 function renderShows(){
@@ -1779,6 +2080,8 @@ function show(v){
   try{history.replaceState(null,'','#'+v)}catch(e){}
 }
 $('tabs').addEventListener('click',e=>{const t=e.target.closest('.tab');if(!t)return;show(t.dataset.v);window.scrollTo(0,0)});
+{const row=document.querySelector('.tabs-row');const edge=()=>{const m=row.scrollWidth-row.clientWidth;row.classList.toggle('more-l',row.scrollLeft>2);row.classList.toggle('more-r',row.scrollLeft<m-2)};
+  row.addEventListener('scroll',edge,{passive:true});addEventListener('resize',edge);edge();setTimeout(edge,300)}
 
 $('cam-d2').value=$('cam-d').value;
 $('pj-le-box').open=!!store.get('leOpen',false);
@@ -1796,7 +2099,11 @@ if(incoming)setTimeout(()=>toast(incoming),300);
 const showFile=(name,data,t)=>JSON.stringify({app:'AV Show Calculators',type:'shows',version:APP_VERSION,shows:[{name,saved:t||Date.now(),data}]},null,1);
 const showName=()=>store.get('show','')||'Untitled show';
 function showPrint(){const o=snapshot();const t=JSON.stringify(Object.keys(o).sort().map(k=>[k,o[k]]));let h=2166136261;for(let i=0;i<t.length;i++){h^=t.charCodeAt(i);h=Math.imul(h,16777619)}return(h>>>0).toString(36)+t.length.toString(36)}
-function paintShowCur(){$('show-cur').textContent=showName();$('show-cur').title='Open show: '+showName()}
+function paintShowCur(){const n=$('show-cur');if(document.activeElement!==n)n.value=store.get('show','');n.title='Show name: '+showName()+' (click to rename)'}
+/* the name at the top is typed straight in, as in Video Wiring and Pixel Planner */
+$('show-cur').addEventListener('input',e=>{store.set('show',e.target.value.trim().slice(0,80));if(SHARED)SHARED.changed()});
+$('show-cur').addEventListener('keydown',e=>{if(e.key==='Enter'||e.key==='Escape')e.target.blur()});
+$('show-cur').addEventListener('blur',paintShowCur);
 (async()=>{
   if(!/^https?:$/.test(location.protocol))return;
   try{
@@ -1827,11 +2134,16 @@ function paintShowCur(){$('show-cur').textContent=showName();$('show-cur').title
   let f=null;try{f=sessionStorage.getItem('avcalc:shows-flag');sessionStorage.removeItem('avcalc:shows-flag')}catch(e){}
   if(f==='resave')SHARED.resaved();else if(f==='detach')SHARED.detached();
   const save=()=>store.get('show','')?SHARED.save():SHARED.saveAs(); /* an untitled show asks for its name */
-  $('show-btn').hidden=true;$('bt-shows').hidden=false;paintShowCur();
+  $('show-btn').hidden=true;$('bt-shows').hidden=false;$('show-cur').hidden=false;paintShowCur();
+  $('opt-saveas-row').hidden=false;$('opt-shows-row').hidden=true;$('opt-folder').hidden=false;
+  $('opt-saveas').addEventListener('click',()=>SHARED.saveAs());
+  $('opt-pick').addEventListener('click',()=>{if(SHARED.pickFolder)SHARED.pickFolder();else toast('This browser saves shows to your Downloads folder. Use Chrome or Edge on a computer to choose a folder.')});
+  const acct=$('bt-account');acct.href='/account/?return='+encodeURIComponent(location.pathname);acct.hidden=false;
+    if (SHARED.watchAccount){ SHARED.watchAccount(p => paintAccount(acct, p)); addEventListener('online', () => paintAccount(acct)); addEventListener('offline', () => paintAccount(acct)); }
   $('bt-new').addEventListener('click',()=>SHARED.newShow());
   $('bt-open').addEventListener('click',()=>SHARED.open());
   $('bt-save').addEventListener('click',save);
-  $('bt-share').addEventListener('click',()=>{const n=showName();shareOut(n,`AV Show Calculators — show “${n}”. Open the link to load every tab's inputs.`,linkFor({k:'show',n,d:snapshot()}))});
+  $('bt-saveas').addEventListener('click',()=>SHARED.saveAs());
   document.addEventListener('keydown',e=>{
     if(!(e.ctrlKey||e.metaKey)||e.altKey)return;const k=e.key.toLowerCase();
     if(k==='s'){e.preventDefault();e.shiftKey?SHARED.saveAs():save()}else if(k==='o'&&!e.shiftKey){e.preventDefault();SHARED.open()}
