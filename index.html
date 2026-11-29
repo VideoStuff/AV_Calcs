@@ -6,7 +6,7 @@
 <title>AV Show Calculators</title>
 <meta name="description" content="Field calculators for live AV shows: storage, power, projection, LED pixels, camera lenses and resolution scaling.">
 <meta name="theme-color" content="#FFFFFF" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#111111" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#10141C" media="(prefers-color-scheme: dark)">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
@@ -22,22 +22,22 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Sans+Condensed:wght@500;600;700&family=IBM+Plex+Mono:wght@400;600&display=swap">
 <style>
 /* Layout: sticky header with a scrolling row of tool tabs; one centred column per tool, inputs beside readouts on wide screens and stacked on phones */
-/* Colours and fonts: the same as Video Wiring and every BOHtools tool (dark unless Light is chosen; palette "Monochrome Pro": white or near-black accent; IBM Plex). */
+/* Colours and fonts: the same as Video Wiring and every BOHtools tool (dark unless Light is chosen; palette "Program Blue": blue accent; IBM Plex). */
 :root{
-  --bg:#111111; --surface:#1A1A1A; --surface-2:#232323; --ink:#EDEDED; --muted:#A3A3A3; --line:#333333;
-  --accent:#F5F5F5; --accent-ink:#F5F5F5; --accent-soft:rgba(255,255,255,.08); --on-accent:#111111;
+  --bg:#10141C; --surface:#171D29; --surface-2:#1F2735; --ink:#E6EAF2; --muted:#9BA6BA; --line:#2A3345;
+  --accent:#60A5FA; --accent-ink:#93C5FD; --accent-soft:rgba(96,165,250,.14); --on-accent:#071A33;
   --good:#34D399; --good-soft:rgba(52,211,153,.15); --warn:#FBBF24; --warn-soft:rgba(251,191,36,.16); --bad:#F87171; --bad-soft:rgba(248,113,113,.15);
   --f-display:"IBM Plex Sans Condensed","IBM Plex Sans","Arial Narrow",system-ui,sans-serif;
   --f-body:"IBM Plex Sans","Segoe UI",system-ui,-apple-system,Roboto,sans-serif;
   --f-mono:"IBM Plex Mono",ui-monospace,SFMono-Regular,Consolas,monospace;
-  --bar-line:#000; --hover:#232323; --seg:#0A0A0A; --on:#2C2C2C;
+  --bar-line:#000; --hover:#1F2735; --seg:#0B0E15; --on:#2A3345;
   --r:8px;
   color-scheme:dark;
 }
 :root[data-theme="light"]{
-  --bg:#FAFAFA; --surface:#FFFFFF; --surface-2:#F0F0F0; --ink:#111111; --muted:#555555; --line:#DDDDDD;
-  --accent:#171717; --accent-ink:#171717; --accent-soft:rgba(0,0,0,.06); --on-accent:#FFFFFF;
-  --bar-line:#E5E5E5; --hover:#F0F0F0; --seg:#F0F0F0; --on:#FFFFFF;
+  --bg:#F7F9FC; --surface:#FFFFFF; --surface-2:#EEF2F8; --ink:#0E1726; --muted:#4A5872; --line:#D6DEEA;
+  --accent:#2563EB; --accent-ink:#1D4ED8; --accent-soft:rgba(37,99,235,.10); --on-accent:#FFFFFF;
+  --bar-line:#E2E8F0; --hover:#EEF2F8; --seg:#EEF2F8; --on:#FFFFFF;
   --good:#047857; --good-soft:rgba(4,120,87,.12); --warn:#B45309; --warn-soft:rgba(180,83,9,.14); --bad:#DC2626; --bad-soft:rgba(220,38,38,.10);
   color-scheme:light}
 
@@ -72,8 +72,8 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 /* Options window: the same layout as Video Wiring's (sections, one setting per row with a short hint, Done at the bottom). */
 dialog.opt-dlg{border:1px solid var(--line);border-radius:14px;background:var(--surface);color:var(--ink);padding:0;width:min(580px,calc(100vw - 24px));max-width:none;max-height:calc(100vh - 40px);box-shadow:0 30px 80px rgba(0,0,0,.55);font:13px/1.4 var(--f-body)}
 dialog.opt-dlg[open]{display:flex;flex-direction:column}
-dialog.opt-dlg::backdrop{background:rgba(8, 8, 8,.6);-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px)}
-:root[data-theme="light"] dialog.opt-dlg::backdrop{background:rgba(23, 23, 23,.35)}
+dialog.opt-dlg::backdrop{background:rgba(5,8,14,.6);-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px)}
+:root[data-theme="light"] dialog.opt-dlg::backdrop{background:rgba(15,23,42,.35)}
 .opt-head{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:14px 18px;border-bottom:1px solid var(--line);font-size:15px}
 .opt-x{border:0;background:transparent;color:var(--muted);padding:3px 8px;border-radius:6px;cursor:pointer;font:14px var(--f-body);min-height:0}
 .opt-x:hover{background:var(--hover);color:var(--ink)}
@@ -509,7 +509,7 @@ details.fold>summary:hover{border-color:var(--muted)}
 <div id="print-sheet" aria-hidden="true"></div>
 <header class="top bt-bar">
   <div class="bar">
-    <h1 class="bt-brand"><img class="logo" src="icon-192.png?v=2.8" width="22" height="22" alt="" aria-hidden="true">AV Calcs <span id="app-ver" class="appver" title="AV Show Calculators">v3.18</span></h1>
+    <h1 class="bt-brand"><img class="logo" src="icon-192.png?v=2.8" width="22" height="22" alt="" aria-hidden="true">AV Calcs <span id="app-ver" class="appver" title="AV Show Calculators">v3.19</span></h1>
     <input id="show-cur" class="bt-name" type="text" maxlength="80" placeholder="Untitled show" aria-label="Show name" title="Show name: click to rename" hidden>
     <button class="btn bt-text" id="show-btn" type="button">Shows</button>
     <div class="bt-group" id="bt-shows" role="group" aria-label="Show file" hidden>
@@ -1066,7 +1066,7 @@ const clone=o=>JSON.parse(JSON.stringify(o));
 /* ---------------- shows, share links ---------------- */
 /* keys that are per-device preferences or bookkeeping, not part of a show */
 const NOT_SHOW=['theme','tab','shows','show'];
-const APP_VERSION='3.18';
+const APP_VERSION='3.19';
 function snapshot(){const o={};try{Object.keys(localStorage).forEach(k=>{if(!k.startsWith('avcalc:'))return;const n=k.slice(7);if(NOT_SHOW.includes(n))return;try{o[n]=JSON.parse(localStorage.getItem(k))}catch(e){}})}catch(e){}return o}
 function clearShowState(){try{Object.keys(localStorage).filter(k=>k.startsWith('avcalc:')&&!NOT_SHOW.includes(k.slice(7))).forEach(k=>localStorage.removeItem(k))}catch(e){}}
 function writeState(o){for(const k in o)if(!NOT_SHOW.includes(k))store.set(k,o[k])}
@@ -1112,7 +1112,7 @@ function applyTheme(){
   const p=themePref(),d=p==='dark'||(p==='system'&&!matchMedia('(prefers-color-scheme: light)').matches);
   document.documentElement.dataset.theme=d?'dark':'light';
   document.querySelectorAll('[data-themev]').forEach(b=>b.setAttribute('aria-checked',b.dataset.themev===p));
-  document.querySelectorAll('meta[name="theme-color"]').forEach(m=>{m.removeAttribute('media');m.content=d?'#111111':'#FAFAFA'});
+  document.querySelectorAll('meta[name="theme-color"]').forEach(m=>{m.removeAttribute('media');m.content=d?'#10141C':'#F7F9FC'});
 }
 $('theme-choice').addEventListener('click',e=>{const b=e.target.closest('[data-themev]');if(!b)return;store.set('theme',b.dataset.themev);try{localStorage.setItem('bohtools:theme',JSON.stringify(b.dataset.themev))}catch(er){}applyTheme()});
 addEventListener('storage',e=>{if(e.key==='bohtools:theme')applyTheme()}); /* changed in another BOHtools tab */
