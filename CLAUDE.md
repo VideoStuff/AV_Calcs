@@ -28,7 +28,7 @@ git push origin HEAD:ccr-f8eb4809-68vjb4
 ```
 
 Every published change bumps the version in three places, kept in step:
-1. `<p id="app-ver">vX.Y · date</p>` in the header of `index.html`
+1. `<span id="app-ver" class="appver">vX.Y</span>` in the top bar of `index.html`
 2. `const APP_VERSION='X.Y'` in `index.html` (written into downloaded show files)
 3. `const CACHE = 'avcalcs-X.Y'` in `sw.js`
 
@@ -36,7 +36,7 @@ Icon URLs in `index.html` and `manifest.webmanifest` carry a `?v=X.Y` query stri
 
 ## Architecture of index.html
 
-Layout, top to bottom: `<style>`, header (theme/Shows/Reset buttons + tab bar), one `<section class="view" id="v-<name>">` per tab (marked with `<!-- ===== NAME ===== -->`), then one script with sections marked `/* ---- NAME ---- */`.
+Layout, top to bottom: `<style>`, header (the top bar in Video Wiring's order: brand, show name, New/Open/Save, Export menu (share this tab, share the show, print power sheet), Account, theme, Reset; then the calculators as a segmented tab strip), one `<section class="view" id="v-<name>">` per tab (marked with `<!-- ===== NAME ===== -->`), then one script with sections marked `/* ---- NAME ---- */`.
 
 **Tabs and calculators.** `VIEWS` lists the tab ids and `show(v)` toggles `#v-<id>` (tab/hash routing). `CALC` maps a tab to its recalculation function (`calcStorage`, `calcProjector`, `calcScaling`, ...). Calculators are pure DOM reads (`num('id')`) to DOM writes; inputs marked `data-p` are persisted and wired to re-run their tab's `CALC` function (see "shared wiring" at the bottom of the script).
 
