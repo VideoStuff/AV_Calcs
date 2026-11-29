@@ -107,6 +107,14 @@ dialog.opt-dlg::backdrop{background:rgba(5,8,14,.6);-webkit-backdrop-filter:blur
 .opt-foot{display:flex;justify-content:flex-end;gap:8px;padding:12px 18px;border-top:1px solid var(--line)}
 .opt-done{background:var(--accent);border:1px solid var(--accent);color:var(--on-accent);font:600 13px var(--f-body);letter-spacing:0;padding:6px 18px;border-radius:7px;cursor:pointer;min-height:0}
 .opt-done:hover{filter:brightness(1.08)}
+/* Account button (as in Video Wiring): "Sign in", or a dot for the account's state and the person's name */
+.bt-acct .acct-lbl{max-width:130px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.bt-acct .acct-lbl:empty{display:none}
+.acct-dot{width:8px;height:8px;border-radius:50%;flex:none;background:#FBBF24}
+.acct-dot.ok{background:#34D399}
+.acct-dot.bad{background:#F87171}
+.acct-dot[hidden]{display:none}
+@media (max-width:600px){.bt-acct .acct-lbl{display:none}}
 /* Help window: Video Wiring's "How to use" layout. A quick start, then a searchable reference of topics that open and close. */
 dialog.help-dlg{width:min(720px,calc(100vw - 24px))}
 .help-ver{font-weight:500;font-size:12px;color:var(--muted);margin-left:6px}
@@ -500,7 +508,7 @@ details.fold>summary:hover{border-color:var(--muted)}
 <div id="print-sheet" aria-hidden="true"></div>
 <header class="top bt-bar">
   <div class="bar">
-    <h1 class="bt-brand"><img class="logo" src="icon-192.png?v=2.8" width="22" height="22" alt="" aria-hidden="true">AV Calcs <span id="app-ver" class="appver" title="AV Show Calculators">v3.14</span></h1>
+    <h1 class="bt-brand"><img class="logo" src="icon-192.png?v=2.8" width="22" height="22" alt="" aria-hidden="true">AV Calcs <span id="app-ver" class="appver" title="AV Show Calculators">v3.15</span></h1>
     <input id="show-cur" class="bt-name" type="text" maxlength="80" placeholder="Untitled show" aria-label="Show name" title="Show name: click to rename" hidden>
     <button class="btn bt-text" id="show-btn" type="button">Shows</button>
     <div class="bt-group" id="bt-shows" role="group" aria-label="Show file" hidden>
@@ -519,7 +527,7 @@ details.fold>summary:hover{border-color:var(--muted)}
       </div>
     </div>
     <div class="bt-group bt-end">
-      <a class="bt-icon" id="bt-account" href="/account/" title="Your BOHtools account" hidden><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8z M4 21a8 8 0 0 1 16 0"/></svg><span class="sr">Account</span></a>
+      <a class="bt-icon bt-acct" id="bt-account" href="/account/" title="Your BOHtools account" hidden><span class="acct-dot" hidden></span><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8z M4 21a8 8 0 0 1 16 0"/></svg><span class="acct-lbl"></span></a>
       <button class="bt-icon" id="bt-options" type="button" aria-haspopup="dialog" title="Options"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6z M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg><span class="sr">Options</span></button>
       <button class="bt-icon" id="bt-help" type="button" aria-haspopup="dialog" title="Help (?)"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18z M9.5 9a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.6v.6 M12 17h.01"/></svg><span class="sr">Help</span></button>
     </div>
@@ -1056,7 +1064,7 @@ const clone=o=>JSON.parse(JSON.stringify(o));
 /* ---------------- shows, share links ---------------- */
 /* keys that are per-device preferences or bookkeeping, not part of a show */
 const NOT_SHOW=['theme','tab','shows','show'];
-const APP_VERSION='3.14';
+const APP_VERSION='3.15';
 function snapshot(){const o={};try{Object.keys(localStorage).forEach(k=>{if(!k.startsWith('avcalc:'))return;const n=k.slice(7);if(NOT_SHOW.includes(n))return;try{o[n]=JSON.parse(localStorage.getItem(k))}catch(e){}})}catch(e){}return o}
 function clearShowState(){try{Object.keys(localStorage).filter(k=>k.startsWith('avcalc:')&&!NOT_SHOW.includes(k.slice(7))).forEach(k=>localStorage.removeItem(k))}catch(e){}}
 function writeState(o){for(const k in o)if(!NOT_SHOW.includes(k))store.set(k,o[k])}
@@ -1937,6 +1945,19 @@ function helpSearch(box, list, none){
   document.addEventListener('keydown',e=>{if(e.key==='?'&&!/^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName)&&!e.target.isContentEditable&&!dlg.open&&!document.querySelector('dialog[open]')){e.preventDefault();open()}});
 }
 
+/* Account button: "Sign in", or the signed-in person with a dot (green approved, amber waiting or offline, red blocked) */
+function paintAccount(btn, p){
+  if (p) btn._p = p; p = btn._p || {state: 'loading'};
+  const dot = btn.querySelector('.acct-dot'), lbl = btn.querySelector('.acct-lbl'), off = navigator.onLine === false;
+  if (p.state === 'signed-in'){
+    const who = p.name || p.email || 'Your account', mail = p.email || who;
+    const st = off ? 'warn' : p.status === 'approved' ? 'ok' : p.status === 'blocked' ? 'bad' : p.status === 'pending' ? 'warn' : '';
+    lbl.textContent = who; dot.className = 'acct-dot ' + st; dot.hidden = !st;
+    btn.title = off ? mail + ': offline, so shows save on this computer until the connection is back'
+      : p.status === 'pending' ? mail + ': waiting for approval' : p.status === 'blocked' ? mail + ': account blocked' : 'Signed in as ' + mail;
+  } else if (p.state === 'signed-out'){ lbl.textContent = 'Sign in'; dot.hidden = true; btn.title = 'Sign in to keep your shows in your BOHtools account'; }
+  else { lbl.textContent = ''; dot.hidden = true; btn.title = 'Checking your BOHtools account…'; }
+}
 /* ---------------- Options window (the gear in the top bar), laid out like Video Wiring's ---------------- */
 {
   const dlg=$('opt-dlg');
@@ -2113,6 +2134,7 @@ $('show-cur').addEventListener('blur',paintShowCur);
   $('opt-saveas').addEventListener('click',()=>SHARED.saveAs());
   $('opt-pick').addEventListener('click',()=>{if(SHARED.pickFolder)SHARED.pickFolder();else toast('This browser saves shows to your Downloads folder. Use Chrome or Edge on a computer to choose a folder.')});
   const acct=$('bt-account');acct.href='/account/?return='+encodeURIComponent(location.pathname);acct.hidden=false;
+    if (SHARED.watchAccount){ SHARED.watchAccount(p => paintAccount(acct, p)); addEventListener('online', () => paintAccount(acct)); addEventListener('offline', () => paintAccount(acct)); }
   $('bt-new').addEventListener('click',()=>SHARED.newShow());
   $('bt-open').addEventListener('click',()=>SHARED.open());
   $('bt-save').addEventListener('click',save);
