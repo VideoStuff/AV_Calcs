@@ -1,6 +1,6 @@
 // Offline cache: always try the network first (so updates and new icons show up straight away),
 // fall back to the cache when offline or the connection is slow.
-const CACHE = 'avcalcs-3.9'; // keep in step with the version in index.html
+const CACHE = 'avcalcs-3.10'; // keep in step with the version in index.html
 const SHELL = ['./', 'index.html', 'manifest.webmanifest', 'favicon-32.png', 'favicon.ico', 'icon-180.png', 'icon-192.png', 'icon-512.png', 'icon-maskable-512.png'];
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(CACHE)
@@ -12,10 +12,16 @@ self.addEventListener('activate', e => {
   // keep their offline copies in the same browser storage, and they aren't ours to erase.
   e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k.startsWith('avcalcs-') && k !== CACHE).map(k => caches.delete(k)))).then(() => self.clients.claim()));
 });
+// The only other websites whose files are kept for offline use: the fonts. Everything else from other websites (above
+// all the BOHtools account on bohtools.com: sign-in, the account record, saved shows) is left completely alone, so it
+// always comes fresh from the network and its long-running connections aren't cut off.
+const OFFLINE_HOSTS = ['fonts.googleapis.com', 'fonts.gstatic.com'];
 self.addEventListener('fetch', e => {
   const req = e.request;
   if (req.method !== 'GET') return;
-  const sameOrigin = new URL(req.url).origin === self.location.origin;
+  const url = new URL(req.url);
+  const sameOrigin = url.origin === self.location.origin;
+  if (!sameOrigin && !OFFLINE_HOSTS.includes(url.hostname)) return;
   e.respondWith((async () => {
     const cache = await caches.open(CACHE);
     const fromCache = () => cache.match(req, { ignoreSearch: sameOrigin });
