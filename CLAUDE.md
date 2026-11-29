@@ -16,6 +16,10 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Releasing (every change gets published)
 
+**For now (BOHtools look):** the redesign to match Video Wiring / BOHtools is done on the branch `bohtools-style`, which
+only the BOHtools preview uses. Push those changes to `bohtools-style` only; they go to the two branches below (and so
+live) once the owner approves the new look.
+
 The live site is GitHub Pages at `https://videostuff.github.io/AV_Calcs/`, deployed from the branch `claude/great-mendel-augco9`. The repo's default branch is `ccr-f8eb4809-68vjb4`. Push each change to both:
 
 ```bash

@@ -19,28 +19,25 @@
 <style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&family=Barlow+Condensed:wght@500;600;700&family=JetBrains+Mono:wght@400;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Sans+Condensed:wght@500;600;700&family=IBM+Plex+Mono:wght@400;600&display=swap">
 <style>
 /* Layout: sticky header with a scrolling row of tool tabs; one centred column per tool, inputs beside readouts on wide screens and stacked on phones */
+/* Colours and fonts: the same as Video Wiring and every BOHtools tool (dark unless Light is chosen; teal accent; IBM Plex). */
 :root{
-  --bg:#EDF0F3; --surface:#FFFFFF; --surface-2:#E5EAEF; --ink:#16202A; --muted:#566370; --line:#CDD5DD;
-  --accent:#B86A00; --accent-ink:#8A4F00; --accent-soft:rgba(184,106,0,.13); --on-accent:#1A1205;
-  --good:#1F7144; --good-soft:rgba(31,113,68,.13); --warn:#8E5C00; --warn-soft:rgba(214,150,0,.18); --bad:#B0302A; --bad-soft:rgba(176,48,42,.12);
-  --f-display:"Barlow Condensed","Arial Narrow","Roboto Condensed",system-ui,sans-serif;
-  --f-body:"Barlow",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
-  --f-mono:"JetBrains Mono",ui-monospace,SFMono-Regular,Consolas,monospace;
-  --r:10px;
+  --bg:#12161F; --surface:#191E2A; --surface-2:#212736; --ink:#E7EAF0; --muted:#A3ABBD; --line:#2C3446;
+  --accent:#2DD4BF; --accent-ink:#5EEAD4; --accent-soft:rgba(45,212,191,.14); --on-accent:#062A26;
+  --good:#34D399; --good-soft:rgba(52,211,153,.15); --warn:#FBBF24; --warn-soft:rgba(251,191,36,.16); --bad:#F87171; --bad-soft:rgba(248,113,113,.15);
+  --f-display:"IBM Plex Sans Condensed","IBM Plex Sans","Arial Narrow",system-ui,sans-serif;
+  --f-body:"IBM Plex Sans","Segoe UI",system-ui,-apple-system,Roboto,sans-serif;
+  --f-mono:"IBM Plex Mono",ui-monospace,SFMono-Regular,Consolas,monospace;
+  --r:8px;
+  color-scheme:dark;
 }
-@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
-  --bg:#10151B; --surface:#171E26; --surface-2:#1F2832; --ink:#E3E8EE; --muted:#97A3AF; --line:#2D3843;
-  --accent:#F0A43A; --accent-ink:#F5B663; --accent-soft:rgba(240,164,58,.15);
-  --good:#5BC287; --good-soft:rgba(91,194,135,.15); --warn:#E9B44C; --warn-soft:rgba(233,180,76,.16); --bad:#F07167; --bad-soft:rgba(240,113,103,.15);
-  color-scheme:dark}}
-:root[data-theme="dark"]{
-  --bg:#10151B; --surface:#171E26; --surface-2:#1F2832; --ink:#E3E8EE; --muted:#97A3AF; --line:#2D3843;
-  --accent:#F0A43A; --accent-ink:#F5B663; --accent-soft:rgba(240,164,58,.15);
-  --good:#5BC287; --good-soft:rgba(91,194,135,.15); --warn:#E9B44C; --warn-soft:rgba(233,180,76,.16); --bad:#F07167; --bad-soft:rgba(240,113,103,.15);
-  color-scheme:dark}
+:root[data-theme="light"]{
+  --bg:#F8FAFC; --surface:#FFFFFF; --surface-2:#F1F5F9; --ink:#0F172A; --muted:#475569; --line:#D9DEE7;
+  --accent:#0D9488; --accent-ink:#0F766E; --accent-soft:rgba(13,148,136,.12); --on-accent:#FFFFFF;
+  --good:#047857; --good-soft:rgba(4,120,87,.12); --warn:#B45309; --warn-soft:rgba(180,83,9,.14); --bad:#DC2626; --bad-soft:rgba(220,38,38,.10);
+  color-scheme:light}
 
 html{background:var(--bg)}
 body{background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:16px;line-height:1.45;-webkit-text-size-adjust:100%}
@@ -89,6 +86,8 @@ dialog.sheet::backdrop{background:rgba(0,0,0,.45)}
 .share-text{width:100%;min-height:180px;font-family:var(--f-mono);font-size:.8rem}
 #show-btn{max-width:42vw;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 @media (max-width:480px){#theme-lbl{display:none}}
+/* phones: logo and title on the first row, the buttons on their own row under it (IBM Plex is wider than the old condensed face) */
+@media (max-width:520px){.top-in{flex-wrap:wrap}.top-act{margin-left:0;width:100%;justify-content:flex-start}.top-in h1{white-space:nowrap}.top-in p{white-space:nowrap}}
 .c-leg{grid-area:leg;display:flex;flex-direction:column;gap:3px;min-width:0}
 .c-leg output{font-family:var(--f-mono);font-size:.82rem;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 #print-sheet{display:none}
@@ -305,7 +304,7 @@ details.fold>summary:hover{border-color:var(--muted)}
   <div class="wrap">
     <div class="top-in">
       <img class="logo" src="icon-192.png?v=2.8" width="40" height="40" alt="" aria-hidden="true">
-      <div><h1>AV Show Calculators</h1><p id="app-ver">v3.10 · Nov 29, 2026</p></div>
+      <div><h1>AV Show Calculators</h1><p id="app-ver">v3.11 · Nov 29, 2026</p></div>
       <div class="top-act">
         <button class="btn" id="show-btn" type="button">Shows</button>
         <span class="bt-shows" id="bt-shows" hidden><span class="show-cur" id="show-cur"></span><button class="btn" id="bt-new" type="button" title="Start a new show">New</button><button class="btn" id="bt-open" type="button" title="Open a show (Ctrl+O)">Open</button><button class="btn" id="bt-save" type="button" title="Save the show (Ctrl+S)">Save</button><button class="btn" id="bt-share" type="button" title="Share a link to this show">Share</button></span>
@@ -846,7 +845,7 @@ const clone=o=>JSON.parse(JSON.stringify(o));
 /* ---------------- shows, share links ---------------- */
 /* keys that are per-device preferences or bookkeeping, not part of a show */
 const NOT_SHOW=['theme','tab','shows','show'];
-const APP_VERSION='3.10';
+const APP_VERSION='3.11';
 function snapshot(){const o={};try{Object.keys(localStorage).forEach(k=>{if(!k.startsWith('avcalc:'))return;const n=k.slice(7);if(NOT_SHOW.includes(n))return;try{o[n]=JSON.parse(localStorage.getItem(k))}catch(e){}})}catch(e){}return o}
 function clearShowState(){try{Object.keys(localStorage).filter(k=>k.startsWith('avcalc:')&&!NOT_SHOW.includes(k.slice(7))).forEach(k=>localStorage.removeItem(k))}catch(e){}}
 function writeState(o){for(const k in o)if(!NOT_SHOW.includes(k))store.set(k,o[k])}
@@ -883,7 +882,7 @@ document.querySelectorAll('dialog.sheet').forEach(d=>d.addEventListener('click',
 
 /* two-tap confirm for destructive buttons (the viewer has no confirm dialog) */
 /* theme: follows the device until the button is used, then sticks */
-function isDark(){const t=document.documentElement.dataset.theme;return t?t==='dark':matchMedia('(prefers-color-scheme: dark)').matches}
+function isDark(){const t=document.documentElement.dataset.theme;return t?t==='dark':true} /* dark unless Light is chosen, like Video Wiring */
 function paintThemeBtn(){const d=isDark();$('theme-btn').setAttribute('aria-pressed',d);$('theme-lbl').textContent=d?'Light':'Dark';$('theme-ico').textContent=d?'☀':'☾';
   document.querySelectorAll('meta[name="theme-color"]').forEach(m=>{m.removeAttribute('media');m.content=d?'#171E26':'#FFFFFF'})}
 $('theme-btn').addEventListener('click',()=>{const t=isDark()?'light':'dark';document.documentElement.dataset.theme=t;store.set('theme',t);paintThemeBtn()});
