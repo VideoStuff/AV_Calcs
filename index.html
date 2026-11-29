@@ -107,6 +107,30 @@ dialog.opt-dlg::backdrop{background:rgba(5,8,14,.6);-webkit-backdrop-filter:blur
 .opt-foot{display:flex;justify-content:flex-end;gap:8px;padding:12px 18px;border-top:1px solid var(--line)}
 .opt-done{background:var(--accent);border:1px solid var(--accent);color:var(--on-accent);font:600 13px var(--f-body);letter-spacing:0;padding:6px 18px;border-radius:7px;cursor:pointer;min-height:0}
 .opt-done:hover{filter:brightness(1.08)}
+/* Help window: Video Wiring's "How to use" layout. A quick start, then a searchable reference of topics that open and close. */
+dialog.help-dlg{width:min(720px,calc(100vw - 24px))}
+.help-ver{font-weight:500;font-size:12px;color:var(--muted);margin-left:6px}
+.help-body{color:color-mix(in srgb,var(--ink) 80%,var(--surface))}
+.help-body h4{margin:18px 0 6px;color:var(--accent);font-size:12px;text-transform:uppercase;letter-spacing:.06em}
+.help-body b,.help-body strong{color:var(--ink)}
+.help-body kbd{font:600 11px var(--f-mono);border:1px solid var(--line);border-bottom-width:2px;border-radius:4px;padding:0 5px;color:var(--ink);background:var(--surface-2);white-space:nowrap}
+.help-body code{font:12px var(--f-mono)}
+.help-body a{color:var(--accent)}
+.help-intro{background:var(--surface-2);border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin-top:16px;font-size:12.5px}
+.help-intro p{margin:0}.help-intro p+p{margin-top:6px}
+.help-quick{margin:0;padding-left:20px;line-height:1.6}
+.help-quick li{margin-bottom:4px}
+.help-search{display:block;width:100%;margin:4px 0 10px;font:13px var(--f-body);color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:7px;padding:7px 10px;min-height:0}
+.help-search:focus{outline:none;border-color:var(--accent)}
+.help-none{margin:10px 0;color:var(--muted)}
+.help-sec{border-top:1px solid var(--line);padding:2px 0;margin:0}
+.help-sec > summary{cursor:pointer;padding:8px 2px;color:var(--accent);font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;list-style:none}
+.help-sec > summary::-webkit-details-marker{display:none}
+.help-sec > summary::before{content:"▸";display:inline-block;width:14px;transition:transform .12s}
+.help-sec[open] > summary::before{transform:rotate(90deg)}
+.help-sec ul{margin:0 0 10px;padding-left:18px;line-height:1.6}
+.help-sec p{margin:0 0 8px;line-height:1.6}
+.help-sec li{margin-bottom:3px}
 @media (max-width:520px){.opt-row:has(> .choice){flex-wrap:wrap}.opt-row:has(> .choice) > .opt-text{flex-basis:100%}}
 .sr{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
 .exp-wrap{position:relative}
@@ -134,6 +158,7 @@ dialog.opt-dlg::backdrop{background:rgba(5,8,14,.6);-webkit-backdrop-filter:blur
 /* phones: row 1 is the name and the account/theme buttons; row 2 the file buttons and Export; row 3 the calculators */
 @media (max-width:600px){
   .bt-brand{order:1} .bt-name,#show-btn{order:2;flex:1 1 90px;width:auto} .bt-end{order:3;margin-left:auto}
+  #show-btn{justify-content:flex-start}
   .bt-break{display:block;order:4;flex-basis:100%;height:0}
   #bt-shows{order:5} .bt-grow{order:6} .exp-wrap{order:7}
 }
@@ -358,6 +383,82 @@ details.fold>summary:hover{border-color:var(--muted)}
 <body>
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
+<dialog class="opt-dlg help-dlg" id="help-dlg" aria-labelledby="help-title">
+  <div class="opt-head"><strong id="help-title">How to use <span class="help-ver">AV Calcs v<span id="help-ver"></span></span></strong><button class="opt-x" type="button" data-helpclose aria-label="Close">✕</button></div>
+  <div class="opt-body help-body">
+    <div class="help-intro"><p>Field calculators for live AV shows: storage, 3-phase power, projection, pixel density, LED walls, camera lenses, resolution scaling with EDID files, and a cabling reference.</p><p><b>Check the numbers</b> against your equipment's specifications before you rely on them for a show.</p></div>
+    <h4>Quick start</h4>
+    <ol class="help-quick">
+      <li><b>Pick a calculator</b> in the row under the top bar.</li>
+      <li><b>Type your numbers.</b> Results update as you type, and every calculator remembers its numbers in this browser.</li>
+      <li><b>Share or print</b> with <b>Export</b>: a link to one calculator or the whole show, or the power sheet.</li>
+      <li><b>Save</b> keeps every calculator together as a show, to open again later or on another computer.</li>
+    </ol>
+    <h4>Reference</h4>
+    <input class="help-search" id="help-search" type="search" placeholder="Search the help: e.g. EDID, lumens, redundancy, share…" aria-label="Search the help">
+    <div class="help-none" id="help-none" hidden></div>
+    <div id="help-topics">
+<details class="help-sec" data-topic="storage"><summary>Storage</summary><ul>
+<li>Drive space for a recording. Choose the <b>resolution</b>, <b>frame rate</b> and <b>codec</b>, how many <b>hours</b> each record runs, and the <b>number of records</b> (for example one per camera).</li>
+<li><b>Storage needed</b> shows the space for all records, per record, and the bitrate with headroom included. The table under it lists every codec side by side; tap a row to switch codec.</li>
+<li>Sizes are in decimal gigabytes and terabytes, as printed on drive labels (Windows and some apps show about 7% less). Progressive scan is assumed.</li>
+</ul></details>
+<details class="help-sec" data-topic="power"><summary>3-Phase Power</summary><ul>
+<li>Amps per phase on a <b>208V three-phase</b> service. Pick the department (<b>Video</b>, <b>Audio</b> or <b>Lighting</b>); each can have several services (<b>+ Add service</b>), each with its own name.</li>
+<li>Add <b>208V items</b> and <b>120V items</b> with how many of each. The <b>Device wattage list</b> has common gear at its maximum rating; you can also type your own wattage.</li>
+<li>Items are spread across the three legs as evenly as their quantities allow, and the <b>busiest leg</b> sets the rating: its amps ÷ 0.8, because a show load counts as continuous.</li>
+<li><b>Print power sheet</b> (here, or Export → Print power sheet) prints the service for the distro crew. <b>Clear this service</b> empties it.</li>
+</ul></details>
+<details class="help-sec" data-topic="projector"><summary>Projector</summary><ul>
+<li>Image size, brightness, throw and lens shift. Pick a <b>projector</b> (Panasonic and Barco models fill in their rated lumens and the matching lens table) or type <b>custom lumens</b>.</li>
+<li>Set the <b>aspect ratio</b>, <b>image height</b> and <b>screen gain</b>. Results: image width, diagonal, <b>brightness on screen</b> in foot-lamberts, <b>recommended lumens</b> (the Encore standard: width × height × 50) and lumens per square foot.</li>
+<li><b>Throw distance</b> and <b>lens throw ratio</b> are linked: change either and the other updates to match the image width.</li>
+<li>The lens table highlights the lenses that cover your throw ratio, with their horizontal and vertical <b>shift</b> in percent and in feet. The fixed ET-D75LE95 lens has its placement distances and a layout drawing, and <b>weights</b> are listed in pounds and kilograms.</li>
+</ul></details>
+<details class="help-sec" data-topic="pixels"><summary>Pixel Density</summary><ul>
+<li>Turns real surface sizes into canvas pixels using one <b>reference screen</b>: give its vertical pixels and vertical size.</li>
+<li>Add <b>surfaces</b> by size and each gets its pixels at the same density, so content lines up across different screens.</li>
+<li>The <b>Feet ⇄ meters</b> box converts between feet, inches, decimal feet, meters and millimeters.</li>
+</ul></details>
+<details class="help-sec" data-topic="led"><summary>LED Wall</summary><ul>
+<li>Choose a <b>panel</b> (ROE Diamond 2.6, Graphite 2.6, or Custom to type your own), then size the wall by <b>number of panels</b> or by a <b>target size</b>. Graphite can add one row of half panels.</li>
+<li>Results: <b>resolution</b>, <b>size</b>, <b>weight</b>, and <b>power</b> (maximum and typical) at 208V or 120V.</li>
+<li><b>Processing</b> works out how many processors and boxes are needed, from the bit depth and frame rate. For Brompton SX40 + XD the figures are estimates: check them against Brompton's datasheets. <b>XD redundancy</b> (on by default) doubles the boxes; <b>processor redundancy</b> doubles the processors.</li>
+<li><b>Send to Power</b> adds the wall as an LED service on the 3-Phase Power tab; <b>Send to Res Scaling</b> copies its resolution there.</li>
+</ul></details>
+<details class="help-sec" data-topic="camera"><summary>Camera Lens</summary><ul>
+<li>Lens size versus subject distance. Give the <b>distance to the subject</b> and the camera's <b>sensor</b> (2/3", Super 35, Full Frame or 1.0-type).</li>
+<li>For a <b>focal length</b>, the results show how wide and tall the frame is at that distance.</li>
+<li>The lens table lists each lens's <b>widest</b> and <b>tightest</b> frame at that distance, and with a 2× extender.</li>
+</ul></details>
+<details class="help-sec" data-topic="scaling"><summary>Res Scaling</summary><ul>
+<li>Type a canvas size (<b>horizontal</b> × <b>vertical</b>) to list smaller resolutions with exactly the same aspect ratio, stepping in 8-pixel increments by height or by width.</li>
+<li>Each size shows its <b>pixel clock</b> at the chosen refresh rate and whether it fits an <b>Aquilon</b> input.</li>
+<li><b>EDID</b>: export an EDID file (.bin) for a size, for HDMI 2.0, DisplayPort 1.2 or 1.4. Test it on your hardware before the show.</li>
+</ul></details>
+<details class="help-sec" data-topic="cables"><summary>Cabling</summary><ul>
+<li>Reference tables for <b>SDI</b>, <b>HDMI</b>, <b>DisplayPort</b>, <b>twisted pair</b> and <b>fiber</b>: link rate, the top format each carries, and practical run lengths.</li>
+<li>Lengths are typical passive runs on good cable; equipment and cable quality move them both ways, so test long runs before the show.</li>
+</ul></details>
+<details class="help-sec" data-topic="shows"><summary>Shows, sharing and saving</summary><ul>
+<li>Every calculator keeps its numbers in this browser as you type, so closing the page doesn't lose them.</li>
+<li>A <b>show</b> is all the calculators together. On bohtools.com, <b>New</b>, <b>Open</b> and <b>Save</b> at the top work with shows (see Your BOHtools account). Elsewhere, the <b>Shows</b> button keeps named shows in this browser.</li>
+<li>Click the show name at the top to rename it.</li>
+<li><b>Export</b> → <b>Share this calculator</b> makes a link (and a text summary) with that calculator's numbers; <b>Share the whole show</b> makes a link that opens every calculator. Where the device has a share menu (phones, tablets and some computers) it opens; otherwise the link is copied.</li>
+</ul></details>
+<details class="help-sec" data-topic="settings"><summary>Options</summary><ul>
+<li>The gear opens <b>Options</b>: <b>Theme</b> (Dark, the default; Light; or System, which follows your computer), the shows folder, Save as, and <b>Reset every calculator</b>, which puts every calculator back to its starting numbers. Saved shows are kept.</li>
+</ul></details>
+<details class="help-sec" data-topic="account"><summary>Your BOHtools account</summary><ul>
+<li><b>One account for every BOHtools tool.</b> On bohtools.com, the person icon at the top opens your account page. Sign in with Google or an email and password.</li>
+<li><b>New accounts wait for approval.</b> Until then the tools work as usual and save shows on this computer.</li>
+<li><b>Once approved,</b> <b>Save</b> puts the show in your account and <b>Open</b> lists your shows, on any computer you sign in on. Your shows are private: nobody else can open them.</li>
+<li><b>Not signed in, or away from bohtools.com:</b> Save asks for a shows folder on this computer the first time (Chrome or Edge on a computer), or downloads the show file in other browsers. Open lists the shows in that folder, or opens a file you pick.</li>
+<li><b>The same New, Open and Save</b> windows are in every BOHtools tool. A dot on the Save button means there are changes that aren't saved yet.</li>
+</ul></details>
+    </div>
+  </div>
+</dialog>
 <dialog class="opt-dlg" id="opt-dlg" aria-labelledby="opt-title">
   <div class="opt-head"><strong id="opt-title">Options</strong><button class="opt-x" type="button" data-optclose aria-label="Close">✕</button></div>
   <div class="opt-body">
@@ -399,7 +500,7 @@ details.fold>summary:hover{border-color:var(--muted)}
 <div id="print-sheet" aria-hidden="true"></div>
 <header class="top bt-bar">
   <div class="bar">
-    <h1 class="bt-brand"><img class="logo" src="icon-192.png?v=2.8" width="22" height="22" alt="" aria-hidden="true">AV Calcs <span id="app-ver" class="appver" title="AV Show Calculators">v3.13</span></h1>
+    <h1 class="bt-brand"><img class="logo" src="icon-192.png?v=2.8" width="22" height="22" alt="" aria-hidden="true">AV Calcs <span id="app-ver" class="appver" title="AV Show Calculators">v3.14</span></h1>
     <input id="show-cur" class="bt-name" type="text" maxlength="80" placeholder="Untitled show" aria-label="Show name" title="Show name: click to rename" hidden>
     <button class="btn bt-text" id="show-btn" type="button">Shows</button>
     <div class="bt-group" id="bt-shows" role="group" aria-label="Show file" hidden>
@@ -420,6 +521,7 @@ details.fold>summary:hover{border-color:var(--muted)}
     <div class="bt-group bt-end">
       <a class="bt-icon" id="bt-account" href="/account/" title="Your BOHtools account" hidden><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8z M4 21a8 8 0 0 1 16 0"/></svg><span class="sr">Account</span></a>
       <button class="bt-icon" id="bt-options" type="button" aria-haspopup="dialog" title="Options"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6z M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg><span class="sr">Options</span></button>
+      <button class="bt-icon" id="bt-help" type="button" aria-haspopup="dialog" title="Help (?)"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18z M9.5 9a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.6v.6 M12 17h.01"/></svg><span class="sr">Help</span></button>
     </div>
   </div>
   <nav class="tabs-row" aria-label="Calculators"><div class="tabs seg" id="tabs" role="tablist">
@@ -954,7 +1056,7 @@ const clone=o=>JSON.parse(JSON.stringify(o));
 /* ---------------- shows, share links ---------------- */
 /* keys that are per-device preferences or bookkeeping, not part of a show */
 const NOT_SHOW=['theme','tab','shows','show'];
-const APP_VERSION='3.13';
+const APP_VERSION='3.14';
 function snapshot(){const o={};try{Object.keys(localStorage).forEach(k=>{if(!k.startsWith('avcalc:'))return;const n=k.slice(7);if(NOT_SHOW.includes(n))return;try{o[n]=JSON.parse(localStorage.getItem(k))}catch(e){}})}catch(e){}return o}
 function clearShowState(){try{Object.keys(localStorage).filter(k=>k.startsWith('avcalc:')&&!NOT_SHOW.includes(k.slice(7))).forEach(k=>localStorage.removeItem(k))}catch(e){}}
 function writeState(o){for(const k in o)if(!NOT_SHOW.includes(k))store.set(k,o[k])}
@@ -1810,6 +1912,30 @@ async function shareOut(title,text,url){
 document.querySelectorAll('[data-share]').forEach(b=>b.addEventListener('click',()=>{
   const v=b.dataset.share;shareOut($('v-'+v).querySelector('h2').textContent,tabText(v),linkFor(tabPacket(v)));
 }));
+
+function helpSearch(box, list, none){
+  const t = box.value.trim().toLowerCase(); let any = false;
+  list.querySelectorAll('details.help-sec').forEach(d => {
+    const topic = !!t && d.querySelector('summary').textContent.toLowerCase().includes(t); let n = 0;
+    d.querySelectorAll('li, p').forEach(el => { const show = !t || topic || el.textContent.toLowerCase().includes(t); el.style.display = show ? '' : 'none'; if (show) n++; });
+    d.style.display = n ? '' : 'none'; d.open = !!t && n > 0; if (n) any = true;
+  });
+  none.hidden = !(t && !any); if (!none.hidden) none.textContent = 'Nothing matches \u201c' + box.value.trim() + '\u201d.';
+}
+/* Help window (the ? in the top bar, or the ? key), laid out like Video Wiring's; it opens on the calculator you're on */
+{
+  const dlg=$('help-dlg'),box=$('help-search');
+  const open=()=>{
+    $('help-ver').textContent=APP_VERSION;box.value='';helpSearch(box,$('help-topics'),$('help-none'));
+    if(!dlg.open)dlg.showModal();
+    const v=VIEWS.find(x=>!$('v-'+x).hidden),d=dlg.querySelector('[data-topic="'+v+'"]');
+    if(d){d.open=true;d.scrollIntoView({block:'start'})}
+  };
+  $('bt-help').addEventListener('click',open);
+  box.addEventListener('input',()=>helpSearch(box,$('help-topics'),$('help-none')));
+  dlg.addEventListener('click',e=>{if(e.target===dlg||e.target.closest('[data-helpclose]'))dlg.close()});
+  document.addEventListener('keydown',e=>{if(e.key==='?'&&!/^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName)&&!e.target.isContentEditable&&!dlg.open&&!document.querySelector('dialog[open]')){e.preventDefault();open()}});
+}
 
 /* ---------------- Options window (the gear in the top bar), laid out like Video Wiring's ---------------- */
 {
