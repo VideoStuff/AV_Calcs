@@ -4,7 +4,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## What this is
 
-"AV Show Calculators": a static, installable web app (PWA) of field calculators for live AV shows (storage, 3-phase power, projector, pixel density, LED wall, camera lens, resolution scaling + EDID export, cabling reference). There is no build step, bundler, package.json, linter or test suite. The whole app is `index.html` (HTML, CSS and one IIFE of vanilla JS), plus `sw.js`, `manifest.webmanifest` and icon files. Fonts load from Google Fonts.
+"AV Show Calculators": a static, installable web app (PWA) of field calculators for live AV shows (storage, 3-phase power, projector, pixel density, LED wall, camera lens, resolution scaling + EDID export, cabling reference). There is no build step, bundler, package.json, linter or test suite. The whole app is `index.html` (HTML, CSS and one IIFE of vanilla JS), plus `sw.js`, `manifest.webmanifest` and icon files. Fonts: on bohtools.com (and its preview) the shared BOHtools fonts (`/shared/fonts/fonts.css`, built by the BOHtools repo's `tools/fonts.mjs`; a font or weight this app starts using must be added there too), anywhere else Google Fonts; the small script at the top of `<head>` chooses, and falls back to Google if the shared fonts don't load. Keep its Google Fonts address in step with the families used.
 
 `Tanker Run.html` is an unrelated standalone game that lives in the same repo; leave it alone unless asked.
 

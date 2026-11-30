@@ -1,7 +1,7 @@
 // Offline cache: always try the network first (so updates and new icons show up straight away),
 // fall back to the cache when offline or the connection is slow.
-const CACHE = 'avcalcs-3.20'; // keep in step with the version in index.html
-const SHELL = ['./', 'index.html', 'manifest.webmanifest', 'favicon-32.png', 'favicon.ico', 'icon-180.png', 'icon-192.png', 'icon-512.png', 'icon-maskable-512.png'];
+const CACHE = 'avcalcs-3.22'; // keep in step with the version in index.html
+const SHELL = ['./', 'index.html', 'manifest.webmanifest', 'favicon-32.png', 'favicon.ico', 'icon-180.png', 'icon-192.png', 'logo-44.png', 'icon-512.png', 'icon-maskable-512.png'];
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(CACHE)
     .then(c => Promise.all(SHELL.map(u => fetch(new Request(u, { cache: 'reload' })).then(r => r.ok && c.put(u, r)))))
@@ -22,6 +22,14 @@ self.addEventListener('fetch', e => {
   const url = new URL(req.url);
   const sameOrigin = url.origin === self.location.origin;
   if (!sameOrigin && !OFFLINE_HOSTS.includes(url.hostname)) return;
+  // The shared BOHtools font files (/shared/fonts/…/*.woff2) never change: the saved copy if there is one
+  if (sameOrigin && url.pathname.startsWith('/shared/fonts/') && url.pathname.endsWith('.woff2')) {
+    e.respondWith(caches.open(CACHE).then(async (cache) => (await cache.match(req)) || fetch(req).then((res) => {
+      if (res.ok) cache.put(req, res.clone());
+      return res;
+    })));
+    return;
+  }
   e.respondWith((async () => {
     const cache = await caches.open(CACHE);
     const fromCache = () => cache.match(req, { ignoreSearch: sameOrigin });
