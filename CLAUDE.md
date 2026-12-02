@@ -22,9 +22,8 @@ Every BOHtools repository uses the same two branch names:
   that are already on `test`. Mark each release that goes to `live` with a git tag (`vX.Y`).
 - Pushing here doesn't change either site by itself: the site is rebuilt from the BOHtools repository (a push to its
   `test` / `live` branch, or its publish Action run by hand). Offer to start that rebuild after pushing.
-- GitHub Pages (`https://videostuff.github.io/AV_Calcs/`) still deploys from `claude/great-mendel-augco9` until the owner
-  switches it to `live` (Settings → Pages). Until then, when pushing to `live`, also push the same commit there:
-  `git push origin HEAD:claude/great-mendel-augco9`. Once it is switched, that branch is no longer used.
+- GitHub Pages (`https://videostuff.github.io/AV_Calcs/`) also deploys from `live`. `claude/great-mendel-augco9` is no
+  longer used.
 - `bohtools-style` and `ccr-f8eb4809-68vjb4` (the old default branch) are kept for now but no longer used. The old default
   branch differs only in its own copy of `Tanker Run.html`.
 
