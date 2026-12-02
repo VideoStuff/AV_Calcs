@@ -16,16 +16,17 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Releasing (every change gets published)
 
-**For now (BOHtools look):** the redesign to match Video Wiring / BOHtools is done on the branch `bohtools-style`, which
-only the BOHtools preview uses. Push those changes to `bohtools-style` only; they go to the two branches below (and so
-live) once the owner approves the new look.
-
-The live site is GitHub Pages at `https://videostuff.github.io/AV_Calcs/`, deployed from the branch `claude/great-mendel-augco9`. The repo's default branch is `ccr-f8eb4809-68vjb4`. Push each change to both:
-
-```bash
-git push origin HEAD:claude/great-mendel-augco9
-git push origin HEAD:ccr-f8eb4809-68vjb4
-```
+Every BOHtools repository uses the same two branch names:
+- **`test`**: work in progress, shown on the BOHtools test site. Commit and push changes here, after asking the owner.
+- **`live`**: what bohtools.com/avcalcs/ shows. Push to `live` only when the owner says so for that push, and only commits
+  that are already on `test`. Mark each release that goes to `live` with a git tag (`vX.Y`).
+- Pushing here doesn't change either site by itself: the site is rebuilt from the BOHtools repository (a push to its
+  `test` / `live` branch, or its publish Action run by hand). Offer to start that rebuild after pushing.
+- GitHub Pages (`https://videostuff.github.io/AV_Calcs/`) still deploys from `claude/great-mendel-augco9` until the owner
+  switches it to `live` (Settings → Pages). Until then, when pushing to `live`, also push the same commit there:
+  `git push origin HEAD:claude/great-mendel-augco9`. Once it is switched, that branch is no longer used.
+- `bohtools-style` and `ccr-f8eb4809-68vjb4` (the old default branch) are kept for now but no longer used. The old default
+  branch differs only in its own copy of `Tanker Run.html`.
 
 Every published change bumps the version in three places, kept in step:
 1. `<span id="app-ver" class="appver">vX.Y</span>` in the top bar of `index.html`
