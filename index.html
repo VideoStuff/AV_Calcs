@@ -428,7 +428,7 @@ details.fold>summary:hover{border-color:var(--muted)}
 </ul></details>
 <details class="help-sec" data-topic="projector"><summary>Projector</summary><ul>
 <li>Image size, brightness, throw and lens shift. Pick a <b>projector</b> (Panasonic and Barco models fill in their rated lumens and the matching lens table) or type <b>custom lumens</b>.</li>
-<li>Set the <b>aspect ratio</b>, <b>image height</b> and <b>screen gain</b>. Results: image width, diagonal, <b>brightness on screen</b> in foot-lamberts, <b>recommended lumens</b> (the Encore standard: width × height × 50) and lumens per square foot.</li>
+<li>Set the <b>aspect ratio</b>, <b>image height</b> and <b>screen gain</b>. Results: image width, diagonal, <b>brightness on screen</b> in foot-lamberts, <b>recommended lumens</b> (for 50 foot-lamberts on screen: width × height × 50) and lumens per square foot.</li>
 <li><b>Throw distance</b> and <b>lens throw ratio</b> are linked: change either and the other updates to match the image width.</li>
 <li>The lens table highlights the lenses that cover your throw ratio, with their horizontal and vertical <b>shift</b> in percent and in feet. The fixed ET-D75LE95 lens has its placement distances and a layout drawing, and <b>weights</b> are listed in pounds and kilograms.</li>
 </ul></details>
@@ -522,7 +522,7 @@ details.fold>summary:hover{border-color:var(--muted)}
 <header class="top bt-bar">
   <div class="bar">
     <a class="bt-home" id="bt-home" href="/" title="BOHtools home" hidden><img src="/bohtools-logo.png" width="22" height="22" alt="BOHtools home"></a><span class="bt-sep" id="bt-homesep" hidden></span>
-    <h1 class="bt-brand"><img class="logo" src="logo-44.png?v=3.22" width="22" height="22" alt="" aria-hidden="true">AV Calcs <span id="app-ver" class="appver" title="AV Show Calculators">v3.23</span></h1>
+    <h1 class="bt-brand"><img class="logo" src="logo-44.png?v=3.22" width="22" height="22" alt="" aria-hidden="true">AV Calcs <span id="app-ver" class="appver" title="AV Show Calculators">v3.24</span></h1>
     <input id="show-cur" class="bt-name" type="text" maxlength="80" placeholder="Untitled show" aria-label="Show name" title="Show name: click to rename" hidden>
     <button class="btn bt-text" id="show-btn" type="button">Shows</button>
     <div class="bt-group" id="bt-shows" role="group" aria-label="Show file" hidden>
@@ -695,7 +695,7 @@ details.fold>summary:hover{border-color:var(--muted)}
         <div class="ro"><span class="lbl">Recommended lumens</span><span class="val" id="pj-rec">—</span><span class="sub" id="pj-recnote"></span></div>
         <div class="ro"><span class="lbl">Lumens per sq ft</span><span class="val" id="pj-lpsf">—</span></div>
       </div>
-      <p class="note">Recommended lumens use the Encore standard: width × height × 50.</p>
+      <p class="note">Recommended lumens are for 50 foot-lamberts on screen: width × height × 50.</p>
     </div>
   </div>
 
@@ -926,7 +926,7 @@ details.fold>summary:hover{border-color:var(--muted)}
       <div class="readouts">
         <div class="ro onlyB"><span class="lbl">Frame width</span><span class="val" id="cam-hf">—</span><span class="sub" id="cam-ha"></span></div>
         <div class="ro onlyB"><span class="lbl">Frame height</span><span class="val" id="cam-vf">—</span><span class="sub" id="cam-va"></span></div>
-        <div class="ro hero" id="cam-recbox"><span class="lbl">Encore lens recommendation</span><span class="val" id="cam-rec">—</span><span class="sub" id="cam-recnote">Distance ÷ 2.5</span></div>
+        <div class="ro hero" id="cam-recbox"><span class="lbl">Lens recommendation</span><span class="val" id="cam-rec">—</span><span class="sub" id="cam-recnote">Distance ÷ 2.5</span></div>
       </div>
     </div>
   </div>
@@ -1079,7 +1079,7 @@ const clone=o=>JSON.parse(JSON.stringify(o));
 /* ---------------- shows, share links ---------------- */
 /* keys that are per-device preferences or bookkeeping, not part of a show */
 const NOT_SHOW=['theme','tab','shows','show'];
-const APP_VERSION='3.23';
+const APP_VERSION='3.24';
 function snapshot(){const o={};try{Object.keys(localStorage).forEach(k=>{if(!k.startsWith('avcalc:'))return;const n=k.slice(7);if(NOT_SHOW.includes(n))return;try{o[n]=JSON.parse(localStorage.getItem(k))}catch(e){}})}catch(e){}return o}
 function clearShowState(){try{Object.keys(localStorage).filter(k=>k.startsWith('avcalc:')&&!NOT_SHOW.includes(k.slice(7))).forEach(k=>localStorage.removeItem(k))}catch(e){}}
 function writeState(o){for(const k in o)if(!NOT_SHOW.includes(k))store.set(k,o[k])}
